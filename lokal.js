@@ -3,8 +3,8 @@
  * Einträge und Dateien liegen in IndexedDB. Nichts davon wird übertragen.
  */
 (() => {
-  const SUBS = ['stops', 'plan', 'costs', 'bookings', 'pack', 'ideas', 'routes'];
-  const PFAD = new RegExp(`^(?:(?:trips|rubrics|photos|challenges)/[\\w-]{1,80}|trips/[\\w-]{1,80}/(?:${SUBS.join('|')})/[\\w-]{1,80})$`);
+  const SUBS = ['stops', 'plan', 'costs', 'bookings', 'pack', 'ideas', 'routes', 'spots'];
+  const PFAD = new RegExp(`^(?:(?:trips|rubrics|photos|challenges|orte)/[\\w-]{1,80}|trips/[\\w-]{1,80}/(?:${SUBS.join('|')})/[\\w-]{1,80})$`);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
   const fehler = (code, m) => Object.assign(Error(m || code), { code });
   const docs = new Map(), hoerer = new Set(), urls = new Map();
@@ -26,7 +26,7 @@
     idb = await warte(r); idb.onversionchange = () => idb.close();
     await laden();
     // Bilder vorab bereitstellen, PDFs erst beim Öffnen
-    const ids = new Set(); for (const [p, d] of docs) if (p.startsWith('photos/')) ids.add(d.asset);
+    const ids = new Set(); for (const [p, d] of docs) if (p.startsWith('photos/')) ids.add(d.asset); else if (p.startsWith('orte/') && d.bild) ids.add(d.bild);
     await Promise.all([...ids].map(async id => { const f = await datei(id); if (f) urls.set(id, URL.createObjectURL(f)); }));
     navigator.storage?.persist?.().catch(() => {});
   })();
@@ -77,6 +77,23 @@
     },
     async delete(id) { await schreibe(['dateien'], t => t.objectStore('dateien').delete(id)); if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id); } }
   };
+
+  // Fehlende Stadtfotos einmalig von Wikimedia Commons laden, danach liegen sie auf dem Gerät
+  bereit.then(async () => {
+    const L = [...docs].filter(([p, d]) => p.startsWith('orte/') && !d.bild && /^https:\/\/upload\.wikimedia\.org\//.test(d.fern?.u || '')); let fehl = 0;
+    for (const [p, d] of L) {
+      if (!navigator.onLine || fehl > 2) return;
+      try {
+        const a = await fetch(d.fern.u, { referrerPolicy: 'no-referrer', credentials: 'omit' }), t = a.headers.get('content-type') || '';
+        if (!a.ok || !/^image\/(jpeg|png|webp)/.test(t)) throw Error(a.status);
+        const b = await a.arrayBuffer(), id = 'ort-' + p.slice(5), x = docs.get(p); if (!x || x.bild || x.fern?.u !== d.fern.u) continue;
+        const n = { ...x, bild: id, w: d.fern.w, h: d.fern.h };
+        await schreibe(['eintraege', 'dateien'], z => { z.objectStore('dateien').put({ t, b }, id); z.objectStore('eintraege').put(n, p); });
+        urls.set(id, URL.createObjectURL(new Blob([b], { type: t }))); docs.set(p, n); melde(p); fehl = 0;
+      } catch { fehl++; }
+      await new Promise(f => setTimeout(f, 700));
+    }
+  }).catch(() => {});
 
   /* ---------- Dialoge ---------- */
   const dlg = html => {
@@ -138,8 +155,8 @@
     } catch { if (d.isConnected) d.innerHTML = '<h2>Das hat nicht geklappt</h2><p>Die Sicherung konnte nicht erstellt werden. Schließt die App und versucht es noch einmal.</p><div class="foot"><button class="go" data-zu>In Ordnung</button></div>'; }
   }
   function pruefe(j) {
-    if (/^reiseplaner-/.test(j?.art) && !['reiseplaner-ergaenzung', 'reiseplaner-nachtrag'].includes(j.art)) throw Error('Diese Datei braucht eine neuere Version der App. Tippt ganz unten auf „Nach Update suchen“ und spielt sie danach noch einmal ein.');
-    if (!['reiseplaner', 'reiseplaner-ergaenzung', 'reiseplaner-nachtrag'].includes(j?.art) || j.v !== 1 || !j.docs || typeof j.docs !== 'object' || !Array.isArray(j.dateien)) throw Error('Das ist keine Sicherung des Reiseplaners.');
+    if (/^reiseplaner-/.test(j?.art) && !['reiseplaner-ergaenzung', 'reiseplaner-nachtrag', 'reiseplaner-orte'].includes(j.art)) throw Error('Diese Datei braucht eine neuere Version der App. Tippt ganz unten auf „Nach Update suchen“ und spielt sie danach noch einmal ein.');
+    if (!['reiseplaner', 'reiseplaner-ergaenzung', 'reiseplaner-nachtrag', 'reiseplaner-orte'].includes(j?.art) || j.v !== 1 || !j.docs || typeof j.docs !== 'object' || !Array.isArray(j.dateien)) throw Error('Das ist keine Sicherung des Reiseplaners.');
     for (const [p, d] of Object.entries(j.docs)) if (!PFAD.test(p) || !d || typeof d !== 'object' || Array.isArray(d)) throw Error('Die Sicherung ist beschädigt.');
     for (const f of j.dateien) if (!/^[\w-]{1,80}$/.test(f?.id) || !/^image\/[\w.+-]+$|^application\/pdf$/.test(f.t) || typeof f.b !== 'string') throw Error('Die Sicherung ist beschädigt.');
     if (j.art === 'reiseplaner-nachtrag' && (!/^[\w-]{1,80}$/.test(j.reise) || !Array.isArray(j.anhang) || !j.anhang.length || j.anhang.some(a => typeof a?.name !== 'string' || !j.dateien.some(f => f.id === a.asset)))) throw Error('Die Datei ist beschädigt.');
@@ -177,12 +194,28 @@
       } catch (e) { d.close(); hinweis('Das hat nicht geklappt', 'Es wurde nichts verändert. Versucht es noch einmal.'); }
     };
   }
+  // Füllt Städte, Foodspots und Hotelvorschläge. Eigene Einträge bleiben unverändert.
+  async function orteFuellen(j, d) {
+    const O = Object.entries(j.docs).filter(([p]) => p.startsWith('orte/')), neu = q => Object.entries(j.docs).filter(([p]) => p.split('/')[0] === 'trips' && p.split('/')[2] === q && p.split('/').length === 4 && docs.has(p.split('/').slice(0, 2).join('/')) && !docs.has(p)), S = neu('spots'), K = neu('costs'), W = Object.entries(j.preise || {}).filter(([p]) => docs.has(p) && !(docs.get(p).amount > 0));
+    const pfad = 'trips/' + j.reise, r = docs.get(pfad), H = r ? (j.anhang || []).filter(a => !(r.files || []).some(f => f.asset === a.asset)) : [], alt = (r?.files || []).filter(f => H.some(a => a.name === f.name));
+    d.innerHTML = `<h2>Reisen automatisch füllen?</h2><ul><li>${O.length} Orte mit Kurztext, Foto und Empfehlungen</li>${S.length ? `<li>${S.length} Lokale aus euren Quittungen und Reservierungen</li>` : ''}${W.length ? `<li>Preise für ${W.length} Buchungen aus euren Mails</li>` : ''}${K.length ? `<li>${K.length} weitere Ausgaben aus euren Mails</li>` : ''}${H.map(a => `<li>${esc(a.name)}</li>`).join('')}</ul><p>Eure eigenen Fotos, Einträge und selbst eingetragenen Preise bleiben unverändert.</p><div class="foot"><button class="go" data-l>Füllen</button><button data-zu>Abbrechen</button></div>`;
+    d.querySelector('[data-l]').onclick = async () => {
+      d.innerHTML = '<h2>Reisen automatisch füllen</h2><p>Wird gespeichert …</p>';
+      try {
+        const ids = new Set([...O.map(([, v]) => v.bild), ...H.map(a => a.asset)].filter(Boolean)), D = j.dateien.filter(f => ids.has(f.id)).map(f => ({ id: f.id, x: { t: f.t, b: bytes(f.b) } }));
+        const weg = [...alt.map(f => f.asset), ...O.map(([p, v]) => { const a = docs.get(p)?.bild; return a && a !== v.bild ? a : ''; })].filter(Boolean);
+        await schreibe(['eintraege', 'dateien'], t => { const E = t.objectStore('eintraege'), F = t.objectStore('dateien'); for (const [p, v] of [...O, ...S, ...K]) E.put(v, p); for (const [p, v] of W) E.put({ ...docs.get(p), ...v }, p); if (H.length) { const x = docs.get(pfad); E.put({ ...x, files: [...(x.files || []).filter(f => !alt.includes(f)), ...H.map(a => ({ asset: a.asset, name: a.name }))] }, pfad); } for (const w of weg) F.delete(w); for (const f of D) F.put(f.x, f.id); });
+        funk?.postMessage(1); if (r) location.hash = 'staedte-' + j.reise; location.reload();
+      } catch (e) { d.close(); hinweis('Das hat nicht geklappt', e.code === 'quota_exceeded' ? 'Auf dem Handy ist zu wenig Speicher frei. Es wurde nichts verändert.' : 'Es wurde nichts verändert. Versucht es noch einmal.'); }
+    };
+  }
   async function einspielen(file) {
     let j; const d = dlg('<h2>Daten einspielen</h2><p>Die Datei wird gelesen …</p>');
     try { await bereit; try { j = JSON.parse(await file.text()); } catch { throw Error('Das ist keine Sicherung des Reiseplaners.'); } pruefe(j); } catch (e) { d.close(); return hinweis('Das hat nicht geklappt', e.message); }
     const reisen = Object.keys(j.docs).filter(p => /^trips\/[^/]+$/.test(p)).map(p => j.docs[p].name || 'Ohne Namen'), da = [...docs.keys()].filter(p => /^trips\/[^/]+$/.test(p)).length;
     if (j.art === 'reiseplaner-nachtrag') return nachtragen(j, d);
     if (j.art === 'reiseplaner-ergaenzung') return ergaenzen(j, d);
+    if (j.art === 'reiseplaner-orte') return orteFuellen(j, d);
     const los = async () => {
       d.innerHTML = '<h2>Daten einspielen</h2><p>Wird gespeichert …</p>';
       try {
@@ -200,7 +233,7 @@
   const tafel = leer => `<section class="ltafel">${eigen ? '' : '<h2>Als App aufs Handy</h2><p>Öffnet diese Seite in Safari, tippt auf Teilen und dann auf „Zum Home-Bildschirm“. Spielt eure Daten erst danach in der App ein, denn sie hat einen eigenen Speicher.</p>'}
   <h2>Daten auf diesem Gerät</h2><p>${leer ? 'Ihr habt schon eine Sicherung? Spielt sie hier ein.' : 'Eure Reisen, Fotos und Tickets liegen nur auf diesem Gerät. Sichert sie nach größeren Änderungen. Mit derselben Datei bringt ihr auch das zweite Handy auf den gleichen Stand.'}</p>
   <div class="foot"><label class="btn${leer ? ' go' : ''}">Daten einspielen<input class="vh" type="file" data-lokal="ein"></label>${leer ? '' : '<button data-lokal="sichern">Daten sichern</button>'}</div>
-  <h2>App-Version</h2><p>Stand vom 29.12.2026, 19:04 Uhr. Neue Versionen lädt die App beim Öffnen selbst, eure Daten bleiben dabei erhalten.</p><div class="foot"><button data-lokal="neu">Nach Update suchen</button></div></section>`;
+  <h2>App-Version</h2><p>Stand vom 29.12.2026, 19:33 Uhr. Neue Versionen lädt die App beim Öffnen selbst, eure Daten bleiben dabei erhalten.</p><div class="foot"><button data-lokal="neu">Nach Update suchen</button></div></section>`;
   document.addEventListener('click', e => {
     const f = e.target.closest?.('[data-datei]'); if (f) { e.preventDefault(); zeige(f.dataset.datei, f.textContent.trim()); }
     if (e.target.closest?.('[data-lokal=sichern]')) sichern();
