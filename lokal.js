@@ -155,8 +155,8 @@
     } catch { if (d.isConnected) d.innerHTML = '<h2>Das hat nicht geklappt</h2><p>Die Sicherung konnte nicht erstellt werden. Schließt die App und versucht es noch einmal.</p><div class="foot"><button class="go" data-zu>In Ordnung</button></div>'; }
   }
   function pruefe(j) {
-    if (/^reiseplaner-/.test(j?.art) && !['reiseplaner-ergaenzung', 'reiseplaner-nachtrag', 'reiseplaner-orte'].includes(j.art)) throw Error('Diese Datei braucht eine neuere Version der App. Tippt ganz unten auf „Nach Update suchen“ und spielt sie danach noch einmal ein.');
-    if (!['reiseplaner', 'reiseplaner-ergaenzung', 'reiseplaner-nachtrag', 'reiseplaner-orte'].includes(j?.art) || j.v !== 1 || !j.docs || typeof j.docs !== 'object' || !Array.isArray(j.dateien)) throw Error('Das ist keine Sicherung des Reiseplaners.');
+    if (/^reiseplaner-/.test(j?.art) && !['reiseplaner-ergaenzung', 'reiseplaner-nachtrag', 'reiseplaner-orte', 'reiseplaner-fuellen'].includes(j.art)) throw Error('Diese Datei braucht eine neuere Version der App. Tippt ganz unten auf „Nach Update suchen“ und spielt sie danach noch einmal ein.');
+    if (!['reiseplaner', 'reiseplaner-ergaenzung', 'reiseplaner-nachtrag', 'reiseplaner-orte', 'reiseplaner-fuellen'].includes(j?.art) || j.v !== 1 || !j.docs || typeof j.docs !== 'object' || !Array.isArray(j.dateien)) throw Error('Das ist keine Sicherung des Reiseplaners.');
     for (const [p, d] of Object.entries(j.docs)) if (!PFAD.test(p) || !d || typeof d !== 'object' || Array.isArray(d)) throw Error('Die Sicherung ist beschädigt.');
     for (const f of j.dateien) if (!/^[\w-]{1,80}$/.test(f?.id) || !/^image\/[\w.+-]+$|^application\/pdf$/.test(f.t) || typeof f.b !== 'string') throw Error('Die Sicherung ist beschädigt.');
     if (j.art === 'reiseplaner-nachtrag' && (!/^[\w-]{1,80}$/.test(j.reise) || !Array.isArray(j.anhang) || !j.anhang.length || j.anhang.some(a => typeof a?.name !== 'string' || !j.dateien.some(f => f.id === a.asset)))) throw Error('Die Datei ist beschädigt.');
@@ -196,15 +196,18 @@
   }
   // Füllt Städte, Foodspots und Hotelvorschläge. Eigene Einträge bleiben unverändert.
   async function orteFuellen(j, d) {
-    const O = Object.entries(j.docs).filter(([p]) => p.startsWith('orte/')), neu = q => Object.entries(j.docs).filter(([p]) => p.split('/')[0] === 'trips' && p.split('/')[2] === q && p.split('/').length === 4 && docs.has(p.split('/').slice(0, 2).join('/')) && !docs.has(p)), S = neu('spots'), K = neu('costs'), W = Object.entries(j.preise || {}).filter(([p]) => docs.has(p) && !(docs.get(p).amount > 0));
+    const gleich = (a, b) => { const f = x => JSON.stringify(Object.entries(x).filter(([k]) => !['bild', 'w', 'h'].includes(k)).sort((x, y) => x[0] < y[0] ? -1 : 1)); return f(a) === f(b); };
+    // Orte, die schon da sind, samt nachgeladenem Foto behalten
+    const O = Object.entries(j.docs).filter(([p, v]) => p.startsWith('orte/') && !(docs.has(p) && gleich(docs.get(p), v) && (docs.get(p).bild || !v.bild))).map(([p, v]) => { const a = docs.get(p); return [p, a?.bild && !v.bild && a.fern?.u === v.fern?.u ? { ...v, bild: a.bild, w: a.w, h: a.h } : v]; }), Z = Object.entries(j.zahlung || {}).filter(([p]) => docs.has(p) && !docs.get(p).bez), neu = q => Object.entries(j.docs).filter(([p]) => p.split('/')[0] === 'trips' && p.split('/')[2] === q && p.split('/').length === 4 && docs.has(p.split('/').slice(0, 2).join('/')) && !docs.has(p)), S = neu('spots'), K = neu('costs'), W = Object.entries(j.preise || {}).filter(([p]) => docs.has(p) && !(docs.get(p).amount > 0));
     const pfad = 'trips/' + j.reise, r = docs.get(pfad), H = r ? (j.anhang || []).filter(a => !(r.files || []).some(f => f.asset === a.asset)) : [], alt = (r?.files || []).filter(f => H.some(a => a.name === f.name));
-    d.innerHTML = `<h2>Reisen automatisch füllen?</h2><ul><li>${O.length} Orte mit Kurztext, Foto und Empfehlungen</li>${S.length ? `<li>${S.length} Lokale aus euren Quittungen und Reservierungen</li>` : ''}${W.length ? `<li>Preise für ${W.length} Buchungen aus euren Mails</li>` : ''}${K.length ? `<li>${K.length} weitere Ausgaben aus euren Mails</li>` : ''}${H.map(a => `<li>${esc(a.name)}</li>`).join('')}</ul><p>Eure eigenen Fotos, Einträge und selbst eingetragenen Preise bleiben unverändert.</p><div class="foot"><button class="go" data-l>Füllen</button><button data-zu>Abbrechen</button></div>`;
+    if (![O, S, K, W, Z, H].some(x => x.length)) { d.close(); return hinweis('Schon alles da', 'Alles aus dieser Datei ist bereits auf diesem Gerät. Es wurde nichts verändert.'); }
+    d.innerHTML = `<h2>Reisen automatisch füllen?</h2><ul>${O.length ? `<li>${O.length} Orte mit Kurztext, Foto und Empfehlungen</li>` : ''}${S.length ? `<li>${S.length} Lokale aus euren Quittungen und Reservierungen</li>` : ''}${W.length ? `<li>Preise für ${W.length} Buchungen aus euren Mails</li>` : ''}${K.length ? `<li>${K.length} weitere Ausgaben aus euren Mails</li>` : ''}${Z.length ? `<li>Zahlungsstand für ${Z.length} Buchungen</li>` : ''}${H.map(a => `<li>${esc(a.name)}</li>`).join('')}</ul><p>Eure eigenen Fotos, Einträge und selbst eingetragenen Preise bleiben unverändert.</p><div class="foot"><button class="go" data-l>Füllen</button><button data-zu>Abbrechen</button></div>`;
     d.querySelector('[data-l]').onclick = async () => {
       d.innerHTML = '<h2>Reisen automatisch füllen</h2><p>Wird gespeichert …</p>';
       try {
         const ids = new Set([...O.map(([, v]) => v.bild), ...H.map(a => a.asset)].filter(Boolean)), D = j.dateien.filter(f => ids.has(f.id)).map(f => ({ id: f.id, x: { t: f.t, b: bytes(f.b) } }));
         const weg = [...alt.map(f => f.asset), ...O.map(([p, v]) => { const a = docs.get(p)?.bild; return a && a !== v.bild ? a : ''; })].filter(Boolean);
-        await schreibe(['eintraege', 'dateien'], t => { const E = t.objectStore('eintraege'), F = t.objectStore('dateien'); for (const [p, v] of [...O, ...S, ...K]) E.put(v, p); for (const [p, v] of W) E.put({ ...docs.get(p), ...v }, p); if (H.length) { const x = docs.get(pfad); E.put({ ...x, files: [...(x.files || []).filter(f => !alt.includes(f)), ...H.map(a => ({ asset: a.asset, name: a.name }))] }, pfad); } for (const w of weg) F.delete(w); for (const f of D) F.put(f.x, f.id); });
+        await schreibe(['eintraege', 'dateien'], t => { const E = t.objectStore('eintraege'), F = t.objectStore('dateien'); for (const [p, v] of [...O, ...S, ...K]) E.put(v, p); const N = new Map(); for (const [p, v] of W) N.set(p, { ...docs.get(p), ...v }); for (const [p, v] of Z) N.set(p, { ...(N.get(p) || docs.get(p)), bez: v }); for (const [p, v] of N) E.put(v, p); if (H.length) { const x = docs.get(pfad); E.put({ ...x, files: [...(x.files || []).filter(f => !alt.includes(f)), ...H.map(a => ({ asset: a.asset, name: a.name }))] }, pfad); } for (const w of weg) F.delete(w); for (const f of D) F.put(f.x, f.id); });
         funk?.postMessage(1); if (r) location.hash = 'staedte-' + j.reise; location.reload();
       } catch (e) { d.close(); hinweis('Das hat nicht geklappt', e.code === 'quota_exceeded' ? 'Auf dem Handy ist zu wenig Speicher frei. Es wurde nichts verändert.' : 'Es wurde nichts verändert. Versucht es noch einmal.'); }
     };
@@ -215,7 +218,7 @@
     const reisen = Object.keys(j.docs).filter(p => /^trips\/[^/]+$/.test(p)).map(p => j.docs[p].name || 'Ohne Namen'), da = [...docs.keys()].filter(p => /^trips\/[^/]+$/.test(p)).length;
     if (j.art === 'reiseplaner-nachtrag') return nachtragen(j, d);
     if (j.art === 'reiseplaner-ergaenzung') return ergaenzen(j, d);
-    if (j.art === 'reiseplaner-orte') return orteFuellen(j, d);
+    if (['reiseplaner-orte', 'reiseplaner-fuellen'].includes(j.art)) return orteFuellen(j, d);
     const los = async () => {
       d.innerHTML = '<h2>Daten einspielen</h2><p>Wird gespeichert …</p>';
       try {
@@ -233,7 +236,7 @@
   const tafel = leer => `<section class="ltafel">${eigen ? '' : '<h2>Als App aufs Handy</h2><p>Öffnet diese Seite in Safari, tippt auf Teilen und dann auf „Zum Home-Bildschirm“. Spielt eure Daten erst danach in der App ein, denn sie hat einen eigenen Speicher.</p>'}
   <h2>Daten auf diesem Gerät</h2><p>${leer ? 'Ihr habt schon eine Sicherung? Spielt sie hier ein.' : 'Eure Reisen, Fotos und Tickets liegen nur auf diesem Gerät. Sichert sie nach größeren Änderungen. Mit derselben Datei bringt ihr auch das zweite Handy auf den gleichen Stand.'}</p>
   <div class="foot"><label class="btn${leer ? ' go' : ''}">Daten einspielen<input class="vh" type="file" data-lokal="ein"></label>${leer ? '' : '<button data-lokal="sichern">Daten sichern</button>'}</div>
-  <h2>App-Version</h2><p>Stand vom 29.12.2026, 19:33 Uhr. Neue Versionen lädt die App beim Öffnen selbst, eure Daten bleiben dabei erhalten.</p><div class="foot"><button data-lokal="neu">Nach Update suchen</button></div></section>`;
+  <h2>App-Version</h2><p>Stand vom 29.12.2026, 20:32 Uhr. Neue Versionen lädt die App beim Öffnen selbst, eure Daten bleiben dabei erhalten.</p><div class="foot"><button data-lokal="neu">Nach Update suchen</button></div></section>`;
   document.addEventListener('click', e => {
     const f = e.target.closest?.('[data-datei]'); if (f) { e.preventDefault(); zeige(f.dataset.datei, f.textContent.trim()); }
     if (e.target.closest?.('[data-lokal=sichern]')) sichern();
