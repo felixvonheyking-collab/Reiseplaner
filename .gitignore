@@ -1,0 +1,7 @@
+# Persönliche Daten gehören nie in dieses öffentliche Repository
+Reiseplaner-Daten*
+Reiseplaner-Sicherung*
+*.json
+*.pdf
+*.jpg
+*.jpeg
