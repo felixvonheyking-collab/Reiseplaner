@@ -182,7 +182,7 @@
   const tafel = leer => `<section class="ltafel">${eigen ? '' : '<h2>Als App aufs Handy</h2><p>Öffnet diese Seite in Safari, tippt auf Teilen und dann auf „Zum Home-Bildschirm“. Spielt eure Daten erst danach in der App ein, denn sie hat einen eigenen Speicher.</p>'}
   <h2>Daten auf diesem Gerät</h2><p>${leer ? 'Ihr habt schon eine Sicherung? Spielt sie hier ein.' : 'Eure Reisen, Fotos und Tickets liegen nur auf diesem Gerät. Sichert sie nach größeren Änderungen. Mit derselben Datei bringt ihr auch das zweite Handy auf den gleichen Stand.'}</p>
   <div class="foot"><label class="btn${leer ? ' go' : ''}">Daten einspielen<input class="vh" type="file" data-lokal="ein"></label>${leer ? '' : '<button data-lokal="sichern">Daten sichern</button>'}</div>
-  <h2>App-Version</h2><p>Stand vom 29.12.2026, 10:17 Uhr. Neue Versionen lädt die App beim Öffnen selbst, eure Daten bleiben dabei erhalten.</p><div class="foot"><button data-lokal="neu">Nach Update suchen</button></div></section>`;
+  <h2>App-Version</h2><p>Stand vom 29.12.2026, 10:18 Uhr. Neue Versionen lädt die App beim Öffnen selbst, eure Daten bleiben dabei erhalten.</p><div class="foot"><button data-lokal="neu">Nach Update suchen</button></div></section>`;
   document.addEventListener('click', e => {
     const f = e.target.closest?.('[data-datei]'); if (f) { e.preventDefault(); zeige(f.dataset.datei, f.textContent.trim()); }
     if (e.target.closest?.('[data-lokal=sichern]')) sichern();
