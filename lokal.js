@@ -4,7 +4,7 @@
  */
 (() => {
   const SUBS = ['stops', 'plan', 'costs', 'bookings', 'pack', 'ideas', 'routes'];
-  const PFAD = new RegExp(`^(?:(?:trips|rubrics|photos)/[\\w-]{1,80}|trips/[\\w-]{1,80}/(?:${SUBS.join('|')})/[\\w-]{1,80})$`);
+  const PFAD = new RegExp(`^(?:(?:trips|rubrics|photos|challenges)/[\\w-]{1,80}|trips/[\\w-]{1,80}/(?:${SUBS.join('|')})/[\\w-]{1,80})$`);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
   const fehler = (code, m) => Object.assign(Error(m || code), { code });
   const docs = new Map(), hoerer = new Set(), urls = new Map();

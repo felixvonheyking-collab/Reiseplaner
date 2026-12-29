@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ead9b4">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Reiseplaner"><meta name="mobile-web-app-capable" content="yes">
-<script src="lokal.js?v=b7afdfde84"></script>
+<script src="lokal.js?v=0457f39435"></script>
 <style>
 :root{color-scheme:light;
 --band:#ead9b4;--bandink:#1d1712;--bg:#f6ecd5;--ink:#1d1712;--mute:#5e5038;
@@ -88,6 +88,16 @@ main{padding-block:28px 96px}
 .gal{columns:300px 3;column-gap:16px}
 .gal button{display:block;width:100%;height:auto;padding:0;border:0;border-radius:4px;overflow:hidden;margin-bottom:18px;break-inside:avoid;text-align:left;font-weight:400;background:none}
 .gal img{display:block;width:100%;height:auto;border-radius:4px;background:var(--soft)}.gal span{display:block;padding:7px 2px 0;font-weight:700}.gal small{display:block;padding-inline:2px;font-size:14px;color:var(--mute)}
+.cam{position:absolute;inset:16% 0 auto;height:44%;width:100%;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.cam .f{fill:var(--act);stroke:none}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-inline:calc(-1*var(--gut,0px));padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cg{margin-top:26px}.cg h2{margin-bottom:12px}.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px}
+.ch{display:block;height:auto;padding:0;border:0;border-radius:0;background:none;color:var(--ink);text-align:left;font-weight:400;white-space:normal}.ch:hover{background:none}.ch:hover .cp{border-color:var(--act)}
+.cp{position:relative;display:grid;place-items:center;aspect-ratio:1;margin-bottom:9px;border:2px dashed var(--ink);border-radius:2px;overflow:hidden}.cp:has(img){border:6px solid var(--card);box-shadow:0 0 0 1px #6b431a66,2px 4px 0 #6b431a3d}.cp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cp i{font:400 76px/1 var(--head);color:var(--act)}
+.ch b{display:block;font-size:18px;line-height:1.2;overflow-wrap:anywhere}.ch small{display:block;margin-top:3px;font-size:15px;color:var(--mute)}.ch.ok small{color:var(--act);font-weight:700}
+.chh{max-width:60ch;font-size:19px;margin-bottom:18px}.btn.go{background:var(--act);border-color:var(--act);color:var(--actink)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:24px}.slots button{display:block;height:auto;padding:0;border:0;border-radius:2px;background:none;text-align:left;min-width:0}.slots img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;background:var(--soft)}.slots small{display:block;padding:5px 1px 0;font-size:14px;font-weight:500;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot{display:grid;place-items:center;aspect-ratio:1;align-self:start;border:2px dashed var(--line);border-radius:2px;font:400 44px/1 var(--head);color:var(--mute)}
+.thumbs.sp6{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));margin-bottom:14px}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.thumbs button{padding:0;border:0;height:76px;overflow:hidden;border-radius:4px}.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:232px;overflow:auto;padding:4px;margin-bottom:8px}
 .pick label{position:relative;height:72px;border-radius:4px;overflow:hidden;background:var(--soft);display:grid;place-items:center;font-size:14px;cursor:pointer}
@@ -224,7 +234,7 @@ fieldset{border:0;margin:0;padding:0}
 .band>.rose{display:none}
 nav .wrap{grid-template-columns:repeat(6,auto);justify-content:space-between;padding-inline:4px;gap:0}nav button{font-size:clamp(13.5px,4vw,16px);padding:0 5px}
 .trip{grid-template-columns:minmax(0,1fr) auto}.trip .when{grid-column:1/-1}.trips.pics .trip{grid-template-columns:96px minmax(0,1fr)}.trips.pics .trip>*{grid-column:2}.trips.pics .pic{grid-column:1;grid-row:1/4;width:96px;height:96px;align-self:start}
-.tile{height:200px}.tile.add{flex:1 1 100%;height:60px}
+.tile{height:200px}.tile.add{flex:1 1 100%;height:60px}.chs{grid-template-columns:repeat(2,minmax(0,1fr))}.slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
 .withpic{grid-template-columns:minmax(0,1fr)}.withpic>img{grid-column:1;min-height:0;height:210px}.withpic .wrap{padding-inline:16px;grid-row:2}.withpic .title{min-height:0}
 
 .day{grid-template-columns:minmax(0,1fr)}.date{display:flex;gap:8px;align-items:baseline;margin-bottom:6px}.date b{font-size:32px}
@@ -302,7 +312,7 @@ const KINDS=['Reiseziele','Sehenswertes','Natur und Bewegung','Essen und Trinken
 /* ---------- Zustand ---------- */
 let db=null, trips=[], loaded=false, canWrite=true, sample=null, canSearch=false;
 let arch=false, tid=null, tab='route', data={}, ready={}, offs=[], shown='';
-let rubrics=[], photos=[], rl=false, rid=null, assets=null, last='';
+let rubrics=[], photos=[], chals=[], cid=null, cgrp='', stopsAll={}, rl=false, rid=null, assets=null, last='';
 let form=null, sugg=null, asking=null, who='', draft={}, lastAdd={};
 const trip=()=>trips.find(t=>t.id===tid);
 const col=n=>db.collection(`trips/${tid}/${n}`);
@@ -315,8 +325,74 @@ const img=(p,cls)=>`<img${cls?` class="${cls}"`:''} src="${esc(src(p))}" alt="${
 const photo=id=>photos.find(p=>p.id===id);
 const rubs=()=>[...rubrics].sort((a,b)=>(a.order||0)-(b.order||0));
 const NONE={id:'ohne',name:'Ohne Rubrik'};
-const inRub=id=>photos.filter(p=>id==='ohne'?!rubrics.some(r=>r.id===p.rubric):p.rubric===id).sort((a,b)=>(b.at||0)-(a.at||0));
+const inRub=id=>photos.filter(p=>id==='ohne'?!rubrics.some(r=>r.id===p.rubric)&&!chal(p.chal)&&!p.stop:p.rubric===id).sort((a,b)=>(b.at||0)-(a.at||0));
 const cover=r=>{const L=inRub(r.id);return L.find(p=>p.id===r.cover)||L[0]};
+/* Fotochallenges: feste Liste, ergänzt und überschrieben durch die Sammlung „challenges“ */
+const CG=['Farben','Motive','Blick','Unterwegs','Eigene'];
+const CH=[
+['gruen','10 Bilder mit Grün',10,0,'Moos, Teeblätter, Ampelmännchen: Das Grün muss sofort ins Auge fallen.'],
+['rot','10 Bilder mit Rot',10,0,'Torii, Laternen, Stempelfarbe. Sucht einen Tag lang nur nach Rot.'],
+['rosa','10 Bilder mit Rosa',10,0,'Frühe Blüten, Neonschrift, die rosa Taxis in Bangkok.'],
+['regenbogen','Regenbogen',7,0,'Sieben Fotos, jedes mit einer anderen Hauptfarbe.'],
+['farblos','Fast ohne Farbe',10,0,'Beton, Nebel, Papier: Motive, die von selbst schwarz-weiß wirken.'],
+['tiere','Tiere',10,1,'Katzen vor Läden, Reiher am Fluss, Tierfiguren zählen auch. Wilde Tiere bitte nicht füttern oder anlocken.'],
+['haeuser','Besondere Häuser',10,1,'Schmal, schief, uralt oder futuristisch. Hauptsache, ihr bleibt davor stehen.'],
+['tueren','Türen und Fenster',10,1,'Schiebetüren, Vorhänge, Fensterläden. Nur von der Straße aus und ohne Blick in Wohnungen.'],
+['essen','Street-Food',10,1,'Fotografiert vor dem ersten Bissen, am besten mit dem Stand im Hintergrund.'],
+['schilder','Schilder und Schriften',10,1,'Handgemalt, leuchtend oder rätselhaft übersetzt.'],
+['details','Kleine Dinge',10,1,'Geht ganz nah heran: Griffe, Fliesen, Verpackungen, Knöpfe.'],
+['haesslich','Schön hässlich',5,1,'Der langweiligste Parkplatz, das traurigste Hotelbild. Macht daraus ein gutes Foto.'],
+['spiegel','Spiegelungen',8,2,'Pfützen, Schaufenster, Zugscheiben bei Nacht.'],
+['schatten','Schatten',8,2,'Früh am Morgen und kurz vor Sonnenuntergang sind sie am längsten.'],
+['muster','Muster',10,2,'Ziegel, Stoffe, gestapelte Schalen: Füllt das ganze Bild damit.'],
+['mittig','Wie im Film',8,2,'Stellt euch genau in die Mitte und macht das Bild so symmetrisch wie eine Filmkulisse.'],
+['gesichter','Gesichter in Dingen',5,2,'Steckdosen, Autos, Häuser: Wer schaut zurück?'],
+['rahmen','Bild im Rahmen',8,2,'Fotografiert durch Tore, Fenster, Äste oder Tunnel hindurch.'],
+['tageszeit','Ein Ort, vier Tageszeiten',4,2,'Dieselbe Stelle am Morgen, am Mittag, am Abend und in der Nacht.'],
+['wir','Wir an jedem Ort',10,3,'Ein Bild von euch an jedem Stopp, auch wenn es regnet.'],
+['deckel','Kanaldeckel in Japan',8,3,'Viele Städte haben eigene Motive. Schaut auf den Boden, aber erst, wenn kein Auto kommt.'],
+['stempel','Bahnhofsstempel in Japan',8,3,'An vielen Bahnhöfen liegt ein Stempel aus. Drückt ihn in ein Heft und fotografiert ihn dort.'],
+['automaten','Automaten',8,3,'Der einsamste, der hellste und der mit dem seltsamsten Inhalt.'],
+['tempel','Tempel und Schreine',10,3,'Achtet auf Verbotsschilder, fotografiert ohne Blitz und stört keine Betenden. In Gions Privatgassen in Kyoto ist Fotografieren verboten.'],
+['maerkte','Märkte',10,3,'Farben, Stapel, Hände bei der Arbeit. Fragt, bevor ihr Menschen fotografiert.'],
+['faehrt','Alles, was fährt',10,3,'Tuk-Tuk, Schnellzug, Boot, Lastenrad.'],
+['drehorte','Drehorte',5,3,'Stellt eine Szene aus einem Film oder einer Serie an der echten Stelle nach.'],
+['damals','Damals und heute',3,3,'Dieselbe Stelle wie auf einem Foto von einer früheren Reise.']
+].map(([id,name,goal,g,hint])=>({id,name,goal,hint,group:CG[g],fix:true}));
+const everyChal=()=>[...CH.map(c=>({...c,...chals.find(x=>x.id===c.id)})),...chals.filter(x=>!CH.some(c=>c.id===x.id)).sort((a,b)=>(a.at||0)-(b.at||0))];
+const chalsOn=()=>everyChal().filter(c=>!c.hidden);
+const chal=id=>id?everyChal().find(c=>c.id===id):null;
+const inChal=id=>photos.filter(p=>p.chal===id).sort((a,b)=>(a.at||0)-(b.at||0));
+/* Reiseorte: Stopps aller Reisen, einmal geladen, wenn ein Foto zugeordnet wird */
+const placesOf=id=>((id===tid&&data.stops)||stopsAll[id]||[]).filter(s=>s.status!=='idee'&&isDay(s.from)).sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to));
+const loadPlaces=()=>Promise.all(trips.map(t=>new Promise(z=>{
+  let off,end=false;const done=()=>{if(end)return;end=true;clearTimeout(w);setTimeout(()=>off?.());z()},w=setTimeout(done,4000);
+  off=db.collection(`trips/${t.id}/stops`).onSnapshot(q=>{stopsAll[t.id]=docs(q);if(!q.metadata.fromCache)done()},done)})));
+const ortVal=p=>trips.some(t=>t.id===p.trip)?p.trip+(p.stop?'.'+p.stop:''):'';
+const ortDoc=(v,d={})=>{const[t='',s='']=String(v||'').split('.');return{trip:t,stop:s,ort:s?placesOf(t).find(x=>x.id===s)?.name||d.ort||'':''}};
+const wo=p=>[p.stop&&p.ort,trips.find(t=>t.id===p.trip)?.name].filter(Boolean).join(', ');
+function ortAt(d){
+  if(!isDay(d))return'';const t=trips.filter(t=>isDay(t.start)&&t.start<=d&&(t.end||t.start)>=d).sort((a,b)=>b.start.localeCompare(a.start))[0];if(!t)return'';
+  const L=placesOf(t.id).filter(s=>s.from<=d&&s.to>=d),s=L.find(s=>s.art==='Tagesausflug')||L.filter(s=>s.art==='Übernachtung'&&s.to>d).pop()||L.filter(s=>s.art==='Übernachtung').pop()||L.pop();
+  return t.id+(s?'.'+s.id:'');
+}
+/* Aufnahmetag aus den Bilddaten, bevor sie beim Verkleinern verloren gehen */
+async function shotDay(f){
+  try{const v=new DataView(await f.slice(0,262144).arrayBuffer());if(v.getUint16(0)!==0xffd8)return'';
+    for(let p=2;p+10<v.byteLength;){const m=v.getUint16(p),n=v.getUint16(p+2);if(m>>8!==0xff)return'';
+      if(m===0xffe1&&v.getUint32(p+4)===0x45786966){const b=p+10,le=v.getUint16(b)===0x4949,u2=o=>v.getUint16(b+o,le),u4=o=>v.getUint32(b+o,le);
+        const tag=(o,k)=>{for(let i=0,c=u2(o);i<c;i++)if(u2(o+2+i*12)===k)return u4(o+10+i*12)},x=tag(u4(4),0x8769),at=x&&tag(x,0x9003)||tag(u4(4),0x0132);if(!at)return'';
+        const s=Array.from({length:10},(_,i)=>String.fromCharCode(v.getUint8(b+at+i))).join('').replace(/:/g,'-');return isDay(s)?s:''}
+      p+=2+n}}catch{}
+  return'';
+}
+async function collect(files,id,cam){
+  await loadPlaces();let ids=[];const O=[];
+  if(!await run(async()=>{ids=await store(files,async f=>{const d=await shotDay(f)||(cam?today():''),o=ortDoc(ortAt(d));O.push(o);return{chal:id,day:d,...o}})}))return;
+  const off=ids.filter((_,i)=>!O[i].trip),W=[...new Set(O.map(o=>o.ort||wo(o)).filter(Boolean))];
+  toast((ids.length===1?'Foto gespeichert':ids.length+' Fotos gespeichert')+(W.length?`: ${W.slice(0,2).join(' und ')}${W.length>2?' und weitere':''}.`:'.'));
+  if(!cam&&off.length&&trips.length&&!form&&cid===id)openForm('wo',{ids:off});
+}
 async function shrink(f){
   let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{throw Error(`„${f.name}“ kann dieser Browser nicht lesen. Bitte als JPG oder PNG auswählen.`)}
   const k=Math.min(1,1800/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));
@@ -327,7 +403,7 @@ async function store(files,meta){
   if(!assets)throw Error('Fotos hochladen können nur Personen, die als Bearbeiter eingeladen sind.');
   const ids=[];let n=0;for(const f of files){
     toast(`Foto ${++n} von ${files.length} wird hochgeladen …`,null,60000);const{o,w,h}=await shrink(f),a=await assets.upload(o),id=uid();
-    try{await db.doc('photos/'+id).set({asset:a.id,w,h,caption:'',rubric:'',trip:'',pos:'50% 50%',at:Date.now()+n,...meta})}catch(e){assets.delete(a.id).catch(()=>{});throw e}
+    try{await db.doc('photos/'+id).set({asset:a.id,w,h,caption:'',rubric:'',trip:'',pos:'50% 50%',at:Date.now()+n,...(typeof meta==='function'?await meta(f):meta)})}catch(e){assets.delete(a.id).catch(()=>{});throw e}
     ids.push(id)}
   return ids;
 }
@@ -410,18 +486,37 @@ function home(){
   const up=trips.filter(t=>!old(t)).sort((a,b)=>(a.start||'9').localeCompare(b.start||'9')),pa=past();
   const R=rubs(),rest=inRub('ohne'),T=rest.length?[...R,NONE]:R;
   const tiles=T.map(r=>{const c=cover(r),k=c?.w>0&&c?.h>0?Math.min(1.8,Math.max(.8,c.w/c.h)):1;return`<button class="tile" style="--r:${k.toFixed(2)}" data-a="rub" data-id="${r.id}">${c?img(c):''}<span>${esc(r.name)}<small>${inRub(r.id).length||'noch leer'}</small></span></button>`}).join('');
+  const cp=photos.filter(p=>chal(p.chal)).sort((a,b)=>(b.at||0)-(a.at||0)),ct=`<button class="tile chal" style="--r:1.1" data-a="chals">${cp[0]?img(cp[0]):CAM}<span>Fotochallenges<small>${cp.length||''}</small></span></button>`;
   put(`<header class="band home"><div class="wrap"><div class="top"><span class="sp"></span></div>
-  <div class="homehead"><h1>Reiseplaner</h1><button class="go w" data-a="new" data-id="trip">Neue Reise</button></div></div>${scene()}${T.length?`<div class="wrap"><div class="tiles">${tiles}<button class="tile add w" data-a="new" data-id="rubrics">+ Rubrik</button></div></div>`:!rl?'<div style="height:clamp(210px,25vw,310px)"></div>':''}</header>
+  <div class="homehead"><h1>Reiseplaner</h1><button class="go w" data-a="new" data-id="trip">Neue Reise</button></div></div>${scene()}${T.length?`<div class="wrap"><div class="tiles">${tiles}${ct}<button class="tile add w" data-a="new" data-id="rubrics">+ Rubrik</button></div></div>`:!rl?'<div style="height:clamp(210px,25vw,310px)"></div>':''}</header>
   <main class="wrap">${!loaded?'<p class="mute">Reisen werden geladen …</p>':trips.length?`<h2>Nächste Reisen</h2>${up.length?rows(up):'<p class="mute">Gerade ist keine Reise geplant.</p>'}${pa.length?`<button class="arch" data-a="archive"><b>Vergangene Reisen</b><span>${pl(pa.length,'Reise','Reisen')} ›</span></button>`:''}`
   :!canWrite?'<div class="blank"><h2>Hier fehlt euch die Berechtigung</h2><p>Reisen sehen und ändern können nur Personen, die als Bearbeiter eingeladen sind. Bittet die Person, der dieser Reiseplaner gehört, um eine Einladung.</p></div>'
-  :`<div class="blank"><h2>Wohin geht es als Nächstes?</h2><p>Legt eure erste Reise an. Name genügt, Ziel und Termin könnt ihr später eintragen. Oder schaut euch erst eine ausgefüllte Beispielreise an, die ihr jederzeit löschen könnt.</p><div class="foot w"><button class="go" data-a="new" data-id="trip">Erste Reise anlegen</button><button data-a="demo">Beispielreise anlegen</button></div></div>`}${rl&&!T.length&&canWrite?'<p style="margin-top:32px"><button data-a="new" data-id="rubrics">Rubrik mit eigenen Fotos anlegen</button></p>':''}${loaded?Lokal.tafel(!trips.length):''}</main>`);
+  :`<div class="blank"><h2>Wohin geht es als Nächstes?</h2><p>Legt eure erste Reise an. Name genügt, Ziel und Termin könnt ihr später eintragen. Oder schaut euch erst eine ausgefüllte Beispielreise an, die ihr jederzeit löschen könnt.</p><div class="foot w"><button class="go" data-a="new" data-id="trip">Erste Reise anlegen</button><button data-a="demo">Beispielreise anlegen</button></div></div>`}${rl&&!T.length?`<button class="arch" data-a="chals"><b>Fotochallenges</b><span>${cp.length?pl(cp.length,'Foto','Fotos'):chalsOn().length+' Ideen'} ›</span></button>`:''}${rl&&!T.length&&canWrite?'<p style="margin-top:32px"><button data-a="new" data-id="rubrics">Rubrik mit eigenen Fotos anlegen</button></p>':''}${loaded?Lokal.tafel(!trips.length):''}</main>`);
 }
 const put=h=>{if(h!==last){$('#app').innerHTML=h;last=h}};
+const CAM='<svg class="cam" viewBox="0 0 120 90" aria-hidden="true"><path d="M12 24h24l7-11h34l7 11h24v55H12z"/><circle cx="60" cy="50" r="20"/><path class="f" d="M60 33l5 17-5 17-5-17z"/><path d="M96 34h5"/></svg>';
+function chalPage(){
+  const one=cid==='alle'?null:chal(cid),all=cid==='alle';
+  const top=(back,l,edit,title)=>`<header class="band">${mini()}<div class="wrap"><div class="top"><button class="bare" data-a="${back}" style="margin-left:-10px">‹ ${l}</button><span class="sp"></span>${edit}</div><div class="title">${title}</div></div></header>`;
+  if(!all&&!one)return put(top('chals','Fotochallenges','',`<h1>${rl?'Diese Challenge gibt es nicht mehr':'Wird geladen …'}</h1>`));
+  if(all){
+    const L=chalsOn(),done=L.filter(c=>inChal(c.id).length>=c.goal).length,hid=everyChal().length-L.length,G=CG.filter(g=>L.some(c=>c.group===g));if(cgrp&&!G.includes(cgrp))cgrp='';
+    const card=c=>{const P=inChal(c.id),n=P.length,l=P[n-1];return`<button class="ch${n>=c.goal?' ok':''}" data-a="chal" data-id="${c.id}"><span class="cp">${l?img(l):`<i>${c.goal}</i>`}</span><b>${esc(c.name)}</b><small>${n>=c.goal?`Geschafft, ${pl(n,'Foto','Fotos')}`:n?`${n} von ${c.goal}`:pl(c.goal,'Foto','Fotos')}</small></button>`};
+    return put(top('home','Übersicht','',`<div><h1>Fotochallenges</h1><p>${done} von ${L.length} geschafft</p></div><button class="btn w" data-a="new" data-id="challenges">Eigene Challenge</button>`)+`
+  <main class="wrap"><div class="chips" role="group" aria-label="Themen">${['',...G].map(g=>`<button data-a="cgrp" data-id="${g}" aria-pressed="${g===cgrp}">${g||'Alle'}</button>`).join('')}</div>
+  ${G.filter(g=>!cgrp||g===cgrp).map(g=>`<section class="cg"><h2>${g}</h2><div class="chs">${L.filter(c=>c.group===g).map(card).join('')}</div></section>`).join('')}${hid&&canWrite?`<p class="small mute" style="margin-top:28px">${pl(hid,'Challenge ist','Challenges sind')} ausgeblendet. <button class="bare" data-a="unhide">Wieder anzeigen</button></p>`:''}</main>`);
+  }
+  const P=inChal(cid),n=P.length,free=P.filter(p=>!ortVal(p)).length;
+  put(top('chals','Fotochallenges',`<button class="bare w" data-a="edit" data-c="challenges" data-id="${cid}">Bearbeiten</button>`,`<div><h1>${esc(one.name)}</h1><p>${n>=one.goal?`Geschafft mit ${pl(n,'Foto','Fotos')}`:`${n} von ${pl(one.goal,'Foto','Fotos')}`}</p></div>`)+`
+  <main class="wrap">${one.hint?`<p class="chh">${esc(one.hint)}</p>`:''}<div class="foot up"><label class="btn go">Foto machen<input class="vh" type="file" accept="image/*" capture="environment" data-chal="cam"></label><label class="btn">Aus Fotos wählen<input class="vh" type="file" multiple ${FILES} data-chal="lib"></label>${free&&trips.length?`<button class="bare" data-a="wo">Ort für ${pl(free,'Foto','Fotos')} wählen</button>`:''}</div>
+  <div class="slots">${P.map((p,i)=>`<button data-a="edit" data-c="photos" data-id="${p.id}">${img(p)}<small>${esc(p.stop&&p.ort||wo(p)||'Ohne Ort')}</small></button>`).join('')}${Array.from({length:Math.max(0,one.goal-n)},(_,i)=>`<i class="slot">${n+i+1}</i>`).join('')}</div>
+  <p class="small mute" style="margin-top:22px">Tippt auf ein Foto, um Ort und Bildtext zu ändern. Mit „Foto machen“ aufgenommene Bilder liegen nur hier und nicht in eurer Fotomediathek. Wollt ihr sie auch dort haben, fotografiert mit der Kamera-App und wählt das Bild danach aus.</p></main>`);
+}
 function rubricPage(){
   const r=rid==='ohne'?NONE:rubrics.find(x=>x.id===rid);if(!r)return put(`<header class="band"><div class="wrap"><div class="top"><button class="bare" data-a="home" style="margin-left:-10px">‹ Übersicht</button></div><div class="title"><h1>${rl?'Diese Rubrik gibt es nicht mehr':'Wird geladen …'}</h1></div></div></header>`);
   const L=inRub(rid);
   put(`<header class="band"><div class="wrap"><div class="top"><button class="bare" data-a="home" style="margin-left:-10px">‹ Übersicht</button><span class="sp"></span>${rid==='ohne'?'':`<button class="bare w" data-a="edit" data-c="rubrics" data-id="${rid}">Bearbeiten</button>`}</div><div class="title"><div><h1>${esc(r.name)}</h1><p>${pl(L.length,'Foto','Fotos')}</p></div>${rid==='ohne'?'':`<label class="btn w up">Fotos hinzufügen<input class="vh" type="file" id="addpics" multiple ${FILES}></label>`}</div></div></header>
-  <main class="wrap">${L.length?`<div class="gal">${L.map(p=>{const t=trips.find(t=>t.id===p.trip);return`<button data-a="edit" data-c="photos" data-id="${p.id}">${img(p)}${p.caption?`<span>${esc(p.caption)}</span>`:''}${t?`<small>${esc(t.name)}</small>`:''}</button>`}).join('')}</div>`:'<p class="mute">Noch keine Fotos in dieser Rubrik. Wählt oben Bilder von eurem Gerät aus.</p>'}</main>`);
+  <main class="wrap">${L.length?`<div class="gal">${L.map(p=>{const t=trips.find(t=>t.id===p.trip);return`<button data-a="edit" data-c="photos" data-id="${p.id}">${img(p)}${p.caption?`<span>${esc(p.caption)}</span>`:''}${t?`<small>${esc(wo(p))}</small>`:''}</button>`}).join('')}</div>`:'<p class="mute">Noch keine Fotos in dieser Rubrik. Wählt oben Bilder von eurem Gerät aus.</p>'}</main>`);
 }
 
 /* ---------- Ansicht: Reise ---------- */
@@ -604,12 +699,14 @@ let mraf=0;const mapSoon=()=>{mraf||=requestAnimationFrame(()=>{mraf=0;drawMap()
 
 /* ---------- Route: Ansicht ---------- */
 const head1=G=>{const p=[G.nights&&`<b>${pl(G.nights,'Nacht','Nächte')}</b> ohne Schlafort`,G.M.length&&`<b>${pl(G.M.length,'Strecke','Strecken')}</b> ohne Verkehrsmittel`,G.F.length&&`<b>${pl(G.F.length,'Flughafenweg','Flughafenwege')}</b> offen`].filter(Boolean);return p.length?p.join(', '):'Alle Nächte und Strecken sind geklärt.'};
+const stopPics=(t,s)=>{const L=photos.filter(p=>p.trip===t.id&&p.stop===s.id).sort((a,b)=>(a.at||0)-(b.at||0));return L.length?`<h4>Fotos</h4><div class="thumbs sp6">${L.map(p=>`<button data-a="edit" data-c="photos" data-id="${p.id}">${img(p)}</button>`).join('')}</div>`:''};
+const picAdd=(t,s)=>`<label class="btn up">Fotos hinzufügen<input class="vh" type="file" multiple ${FILES} data-ort="${t.id}.${s.id}"></label>`;
 function stopInfo(t,s,G){
   const B=(data.bookings||[]).filter(b=>isDay(b.day)&&b.day<=s.to&&(b.endDay||b.day)>=s.from&&(b.type==='Unterkunft'?b.day<s.to&&b.endDay>s.from:true)).sort((a,b)=>(a.day+(a.time||'')).localeCompare(b.day+(b.time||'')));
   const E=events().filter(e=>e.src!=='bookings'&&e.day>=s.from&&e.day<=s.to).sort((a,b)=>a.day.localeCompare(b.day));
   return`<div class="sinfo">${s.note?`<p>${esc(s.note)}</p>`:''}${B.length?`<h4>Buchungen und Tickets</h4>${B.map(b=>`<div class="sl"><span class="num">${esc(span(b.day,b.type==='Unterkunft'?b.endDay:b.day))}${b.time&&b.type!=='Unterkunft'?', '+esc(b.time):''}</span><div><b>${esc(b.title)}</b>${docLinks(b)}</div><button class="bare w" data-a="edit" data-c="bookings" data-id="${b.id}">Ändern</button></div>`).join('')}`:''}
   <h4>Tagesplan</h4>${E.map(e=>`<div class="sl"><span class="num">${esc(day(e.day))}${e.time?', '+esc(e.time):''}</span><div><b>${esc(e.title)}</b>${e.place?`<p class="small">${esc(e.place)}</p>`:''}</div><button class="bare w" data-a="edit" data-c="${e.src}" data-id="${e.id}">Ändern</button></div>`).join('')||'<p class="mute">Noch nichts eingetragen.</p>'}
-  <div class="foot w"><button data-a="edit" data-c="stops" data-id="${s.id}">Stopp ändern</button>${spot(s)?`<button data-a="show" data-id="${s.id}">Auf der Karte zeigen</button>`:''}<button data-a="new" data-id="plan" data-day="${s.from}">Programmpunkt eintragen</button>${isStay(s)&&!old(t)?`<button data-a="seek" data-id="${s.id}">Ausflüge vorschlagen</button>`:''}</div></div>`;
+  ${stopPics(t,s)}<div class="foot w">${picAdd(t,s)}<button data-a="edit" data-c="stops" data-id="${s.id}">Stopp ändern</button>${spot(s)?`<button data-a="show" data-id="${s.id}">Auf der Karte zeigen</button>`:''}<button data-a="new" data-id="plan" data-day="${s.from}">Programmpunkt eintragen</button>${isStay(s)&&!old(t)?`<button data-a="seek" data-id="${s.id}">Ausflüge vorschlagen</button>`:''}</div></div>`;
 }
 LIVE.route=t=>{
   if(planner&&!old(t))return planerView(t);
@@ -619,7 +716,7 @@ LIVE.route=t=>{
     if(l)items.push(`<li class="lg${l.done?'':' open'}"><span></span><p>${l.done?esc([...new Set(l.by.map(b=>b.type))].join(' und ')||'Geklärt'):dead?'Ohne Buchung':`Noch nicht gebucht${l.b.via||l.b.mode?`. Geplant: ${esc(l.b.via||l.b.mode)}`:''}`}</p></li>`);
     const miss=G.N.filter(g=>g.stop?.id===s.id).reduce((a,g)=>a+g.n,0),k=isStay(s)?diff(s.from,s.to):0,on=sel===s.id;
     items.push(`<li class="st${on?' on':''}" id="st-${s.id}"><span class="${isStay(s)?'no'+(miss?'':' full'):'pt'}">${isStay(s)?++n:''}</span><div><button class="stb" data-a="sel" data-id="${s.id}" aria-expanded="${on}"><b>${esc(s.name)}</b><span>${esc(span(s.from,s.to))}${isStay(s)?`, ${pl(k,'Nacht','Nächte')}`:s.art==='Umstieg'?', Umstieg':''}</span>${miss?`<span class="tag">${miss===k?'Schlafort fehlt':`${pl(miss,'Nacht','Nächte')} offen`}</span>`:''}${s.check?'<span class="tag">Zu klären</span>':''}</button>
-    ${spot(s)?'':`<button class="bare w" data-a="place" data-id="${s.id}">Auf der Karte setzen</button>`}${X.filter(x=>baseOf(x,S)===s).map(x=>`<div class="sub"><button class="stb" data-a="sel" data-id="${x.id}" aria-expanded="${sel===x.id}"><b>${esc(x.name)}</b><span>${esc(day(x.from))}, Tagesausflug</span></button>${sel===x.id?`<div class="sinfo">${[x.note,x.via&&'Hinweg: '+x.via].filter(Boolean).map(v=>`<p>${esc(v)}</p>`).join('')}<div class="foot w"><button data-a="edit" data-c="stops" data-id="${x.id}">Ausflug ändern</button></div></div>`:''}</div>`).join('')}${on?stopInfo(t,s,G):''}</div></li>`)});
+    ${spot(s)?'':`<button class="bare w" data-a="place" data-id="${s.id}">Auf der Karte setzen</button>`}${X.filter(x=>baseOf(x,S)===s).map(x=>`<div class="sub"><button class="stb" data-a="sel" data-id="${x.id}" aria-expanded="${sel===x.id}"><b>${esc(x.name)}</b><span>${esc(day(x.from))}, Tagesausflug</span></button>${sel===x.id?`<div class="sinfo">${[x.note,x.via&&'Hinweg: '+x.via].filter(Boolean).map(v=>`<p>${esc(v)}</p>`).join('')}${stopPics(t,x)}<div class="foot w">${picAdd(t,x)}<button data-a="edit" data-c="stops" data-id="${x.id}">Ausflug ändern</button></div></div>`:''}</div>`).join('')}${on?stopInfo(t,s,G):''}</div></li>`)});
   const g=(d,b,s,acts)=>`<div class="gp"><div><b>${d}</b><p>${b}</p>${s?`<p class="small mute">${s}</p>`:''}</div><div class="foot w">${acts}</div></div>`;
   const okb=k=>`<button class="bare" data-a="okay" data-id="${esc(k)}">Geklärt</button>`;
   const fehlt=dead?'':`<section class="miss"><h2>Was noch fehlt</h2><p class="lead">${head1(G)}</p>
@@ -638,6 +735,7 @@ LIVE.route=t=>{
 function draw(full){
   document.body.classList.toggle('ro',!canWrite);document.body.classList.toggle('nu',!assets);
   if(rid){shown='';return rubricPage()}
+  if(cid){shown='';return chalPage()}
   const t=trip();
   if(!t){shown='';if(!tid||loaded)home();return}
   const key=JSON.stringify([{...t,ok:0,taste:0},tab,canWrite,photo(t.cover)]);
@@ -651,9 +749,10 @@ function draw(full){
 }
 const seen={};let raf=0;const soon=()=>{raf||=requestAnimationFrame(()=>{raf=0;draw()})};
 function keepDraft(){for(const[k,i]of[['text','q-text'],['cat','q-cat'],['who','q-who'],['kind','k-kind'],['wish','k-wish']]){const e=$('#'+i);if(e)draft[k]=e.value}}
+const cOf=m=>location.hash==='#fotochallenges'?'alle':m?.[1]==='challenge'?m[2]:null;
 function route(){
   const m=location.hash.match(/^#([a-z]+)-([a-z0-9]+)$/),nt=m&&TABS.some(x=>x[0]===m[1])?m[2]:null,nr=m?.[1]==='rubrik'?m[2]:null,na=location.hash==='#archiv-reisen';
-  if(nt)tab=m[1];if(nr!==rid||na!==arch){rid=nr;arch=na;scrollTo(0,0)}
+  if(nt)tab=m[1];const nc=cOf(m);if(nr!==rid||na!==arch||nc!==cid){rid=nr;arch=na;cid=nc;scrollTo(0,0)}
   if(nt!==tid){keepDraft();draft={};sel=placing=rpart=rfoc=ropen=null;planner=false;roff=new Set();rgen?.ac?.abort();rgen=null;seek?.ac?.abort();seek=null;sugg=null;asking?.abort();who='';tid=nt;watch();scrollTo(0,0)}
   draw(true);
 }
@@ -722,14 +821,20 @@ rubrics:{n:['Neue Rubrik','Rubrik bearbeiten'],raw:d=>({name:d.name,cover:{id:d.
   const x={name,order,cover:r.cover.id};await(d.id?ref.update(x):ref.set(x));form.d={...d,...x,id};
   if(r.cover.files.length){const ids=await store(r.cover.files,{rubric:id});await ref.update({cover:ids[0]})}
   if(!d.id)location.hash='rubrik-'+id;return'Gespeichert.'}},
-photos:{n:['Foto','Foto bearbeiten'],raw:d=>({img:d,caption:d.caption,rubric:rubrics.some(r=>r.id===d.rubric)?d.rubric:'',trip:trips.some(t=>t.id===d.trip)?d.trip:'',pos:d.pos||'50% 50%',cov:cover({id:d.rubric,...rubrics.find(r=>r.id===d.rubric)})?.id===d.id,tcov:trips.some(t=>t.id===d.trip&&t.cover===d.id)}),
- f:()=>[{k:'img',t:'img'},{k:'caption',l:'Bildtext',p:'z. B. Frühstück in Chinatown',max:120},{k:'rubric',l:'Rubrik',t:'select',o:[['','Ohne Rubrik'],...rubs().map(r=>[r.id,r.name])],h:1},{k:'trip',l:'Gehört zur Reise',t:'select',o:[['','Keine'],...trips.map(t=>[t.id,t.name])],h:1},{k:'cov',l:'Titelbild der Rubrik',t:'tick'},...(trips.length?[{k:'tcov',l:'Titelbild der Reise',t:'tick'}]:[]),{k:'pos',l:'Wichtiger Bildteil, wenn das Foto beschnitten wird',t:'select',o:POS}],
+photos:{n:['Foto','Foto bearbeiten'],raw:d=>({img:d,caption:d.caption,rubric:rubrics.some(r=>r.id===d.rubric)?d.rubric:'',chal:chal(d.chal)?d.chal:'',ort:ortVal(d),pos:d.pos||'50% 50%',cov:cover({id:d.rubric,...rubrics.find(r=>r.id===d.rubric)})?.id===d.id,tcov:trips.some(t=>t.id===d.trip&&t.cover===d.id)}),
+ f:(_,d)=>[{k:'img',t:'img'},{k:'caption',l:'Bildtext',p:'z. B. Frühstück in Chinatown',max:120},{k:'rubric',l:'Rubrik',t:'select',o:[['','Ohne Rubrik'],...rubs().map(r=>[r.id,r.name])],h:1},{k:'chal',l:'Challenge',t:'select',o:[['','Keine'],...everyChal().filter(c=>!c.hidden||c.id===d.chal).map(c=>[c.id,c.name])],h:1},{k:'ort',l:'Reise und Ort',t:'ort',d},{k:'cov',l:'Titelbild der Rubrik',t:'tick'},...(trips.length?[{k:'tcov',l:'Titelbild der Reise',t:'tick'}]:[]),{k:'pos',l:'Wichtiger Bildteil, wenn das Foto beschnitten wird',t:'select',o:POS}],
  async save(r,d){
-  if(r.tcov&&!r.trip)throw Error('Wählt zuerst aus, zu welcher Reise das Foto gehört.');
-  await db.doc('photos/'+d.id).update({caption:r.caption.trim(),rubric:r.rubric,trip:r.trip,pos:r.pos});
+  const O=ortDoc(r.ort,d);r.trip=O.trip;if(r.tcov&&!r.trip)throw Error('Wählt zuerst aus, zu welcher Reise das Foto gehört.');
+  await db.doc('photos/'+d.id).update({caption:r.caption.trim(),rubric:r.rubric,chal:r.chal,...O,pos:r.pos});
   const R=rubrics.find(x=>x.id===r.rubric);if(R&&r.cov&&R.cover!==d.id)await db.doc('rubrics/'+R.id).update({cover:d.id});
   if(R&&!r.cov&&R.cover===d.id)await db.doc('rubrics/'+R.id).update({cover:''});
   const T=trips.find(x=>x.id===r.trip);if(T&&r.tcov!==(T.cover===d.id))await db.doc('trips/'+T.id).update({cover:r.tcov?d.id:''});return'Gespeichert.'}},
+wo:{n:['Wo war das?'],raw:()=>({ort:''}),f:(_,d)=>[{t:'hint',l:d.ids.length===1?'Zu diesem Foto passt kein Reisetag. Wählt den Ort selbst aus.':`Zu ${d.ids.length} Fotos passt kein Reisetag. Der gewählte Ort gilt für alle.`},{k:'ort',l:'Reise und Ort',t:'ort',d:{}}],
+ async save(r,d){for(const id of d.ids)await db.doc('photos/'+id).update(ortDoc(r.ort));return r.ort?'Ort gespeichert.':'Ohne Ort gespeichert.'}},
+challenges:{n:['Eigene Challenge','Challenge bearbeiten'],raw:d=>({name:d.name,goal:d.goal||10,hint:d.hint,group:d.group||'Eigene'}),
+ f:()=>[{k:'name',l:'Name',p:'z. B. 10 Bilder mit Streifen',max:60},{k:'goal',l:'Wie viele Fotos?',m:'numeric',h:1,max:2},{k:'group',l:'Thema',t:'select',o:CG,h:1},{k:'hint',l:'Worum geht es?',t:'area'}],
+ async save(r,d){const name=need(r.name,'Gebt der Challenge einen Namen.'),goal=Number(r.goal);if(!Number.isInteger(goal)||goal<1||goal>50)throw Error('Wählt eine Anzahl zwischen 1 und 50.');
+  const id=d.id||uid(),o=chals.find(x=>x.id===id);await db.doc('challenges/'+id).set({...(o?strip(o):{at:Date.now()}),name,goal,hint:r.hint.trim(),group:r.group});if(!d.id)location.hash='challenge-'+id;return'Gespeichert.'}},
 ideas:{n:['Idee eintragen','Idee ändern'],raw:d=>({title:d.title,kind:d.kind||'Sehenswertes',place:d.place,link:d.link,note:d.note}),f:()=>[{k:'title',l:'Idee',max:120},{k:'kind',l:'Art',t:'select',o:KINDS,h:1},{k:'place',l:'Ort',h:1,max:160},{k:'link',l:'Link',p:'https://',m:'url'},{k:'note',l:'Notiz',t:'area'}],doc(r){if(r.link.trim()&&!web(r.link.trim()))throw Error('Der Link muss mit https:// beginnen.');return{title:need(r.title,'Tragt die Idee ein.'),kind:r.kind,place:r.place.trim(),link:r.link.trim(),note:r.note.trim()}}}
 };
 const prow=p=>`<div class="prow"><input data-p="${esc(p.id)}" value="${esc(p.name)}" aria-label="Name" placeholder="Name" maxlength="40"><button type="button" data-a="p-del" aria-label="Person entfernen">Entfernen</button></div>`;
@@ -743,6 +848,8 @@ function field(f,v,t){
   if(f.t==='ink')return`<fieldset id="${id}"><legend>${f.l}</legend><div class="inks">${TINTEN.map(([c,n])=>`<label style="--c:${c}"><input class="vh" type="radio" name="${id}" value="${c}"${c===v?' checked':''}><i></i>${n}</label>`).join('')}</div></fieldset>`;
   if(f.t==='people')return`<fieldset id="${id}"><legend>${f.l}</legend>${v.map(prow).join('')}<button type="button" class="bare" data-a="p-add">+ Person</button></fieldset>`;
   if(f.t==='split')return`<fieldset id="${id}"><legend>${f.l}</legend><div class="opts">${f.o.map(p=>`<label><input type="checkbox" value="${esc(p.id)}"${v.includes(p.id)?' checked':''}>${esc(p.name)}</label>`).join('')}</div></fieldset>`;
+  if(f.t==='ort'){const L=[...trips].sort((a,b)=>String(b.start||'9').localeCompare(String(a.start||'9'))),lost=v&&v.includes('.')&&!L.some(t=>placesOf(t.id).some(s=>t.id+'.'+s.id===v));
+    return`<label class="${c}"><span>${f.l}</span><select id="${id}"><option value="">Kein Ort</option>${lost?`<option value="${esc(v)}" selected>${esc(wo(f.d))}</option>`:''}${L.map(t=>`<optgroup label="${esc(t.name)}">${opt([[t.id,'Ganze Reise'],...placesOf(t.id).map(s=>[t.id+'.'+s.id,`${s.name}, ${span(s.from,s.to)}`])],v)}</optgroup>`).join('')}</select></label>`}
   let i;
   if(f.t==='select'){const o=[...f.o];if(v&&!o.some(x=>(Array.isArray(x)?x[0]:x)===v))o.push([v,day(v)||v]);i=`<select id="${id}">${opt(o,v)}</select>`}
   else if(f.t==='area')i=`<textarea id="${id}" maxlength="2000">${esc(v)}</textarea>`;
@@ -750,11 +857,11 @@ function field(f,v,t){
   else i=`<input id="${id}" type="${f.t||'text'}" value="${esc(v)}"${f.p?` placeholder="${esc(f.p)}"`:''}${f.m?` inputmode="${f.m}"`:''}${f.max?` maxlength="${f.max}"`:''}${f.list?` list="${f.list}"`:''} autocomplete="off">`;
   return`<label class="${c}"><span>${f.l}</span>${i}</label>`;
 }
-const ROOT=['rubrics','photos'];
+const ROOT=['rubrics','photos','challenges','wo'];
 function openForm(c,d={},raw,from){
   if(c==='stops'&&!$('#orte')){const l=document.createElement('datalist');l.id='orte';l.innerHTML=[...ORTE.values()].map(x=>`<option value="${esc(x[0])}">`).join('');document.body.append(l)}
   const t=c==='trip'?d:ROOT.includes(c)?{}:trip(),X=F[c];if(!t)return;raw=raw||X.raw(d,t);const fs=X.f(t,d);form={c,d,from,fs,t};
-  $('#dlg').innerHTML=`<form id="frm" novalidate><h2 id="dlgt">${X.n[d.id?1:0]}</h2>${fs.map(f=>field(f,raw[f.k],t)).join('')}<p class="err" id="ferr" role="alert"></p><div class="foot"><button class="go" id="fgo">Speichern</button><button type="button" data-a="close">Abbrechen</button><span class="sp"></span>${d.id?`<button type="button" class="bare danger" data-a="fdel">${c==='trip'?'Reise löschen':'Löschen'}</button>`:''}</div></form>`;
+  $('#dlg').innerHTML=`<form id="frm" novalidate><h2 id="dlgt">${X.n[d.id?1:0]}</h2>${fs.map(f=>field(f,raw[f.k],t)).join('')}<p class="err" id="ferr" role="alert"></p><div class="foot"><button class="go" id="fgo">Speichern</button><button type="button" data-a="close">Abbrechen</button><span class="sp"></span>${d.id?`<button type="button" class="bare danger" data-a="fdel">${c==='trip'?'Reise löschen':c==='challenges'&&d.fix?'Ausblenden':'Löschen'}</button>`:''}</div></form>`;
   if(!$('#dlg').open)$('#dlg').showModal();
   if(!d.id)$('#frm input')?.focus();
 }
@@ -997,15 +1104,19 @@ document.addEventListener('input',e=>{if(e.target.id==='r-wish')draft.rwish=e.ta
 document.addEventListener('input',e=>{if(e.target.id==='s-wish')draft.taste=e.target.value;if(e.target.id==='s-for')draft.sfor=e.target.value});
 
 /* ---------- Bedienung ---------- */
-const find=(c,id)=>c==='trip'?trip():c==='rubrics'?rubrics.find(x=>x.id===id):c==='photos'?photo(id):(data[c]||[]).find(x=>x.id===id);
+const find=(c,id)=>c==='trip'?trip():c==='rubrics'?rubrics.find(x=>x.id===id):c==='photos'?photo(id):c==='challenges'?chal(id):(data[c]||[]).find(x=>x.id===id);
 const A={...RA,
  open:e=>go(e.id),home:goHome,tab:e=>{keepDraft();go(tid,e.id);scrollTo(0,Math.min(scrollY,$('nav').offsetTop))},
- new:e=>openForm(e.id,e.id==='plan'?{day:e.day}:{}),edit:e=>{const d=find(e.c,e.id);d&&openForm(e.c,d)},
+ new:e=>openForm(e.id,e.id==='plan'?{day:e.day}:{}),edit:async e=>{if(e.c==='photos')await loadPlaces();const d=find(e.c,e.id);d&&openForm(e.c,d)},
  close:()=>$('#dlg').close(),
  archive:()=>{location.hash='archiv-reisen'},
  rub:e=>{location.hash='rubrik-'+e.id},
+ chals:()=>{location.hash='fotochallenges'},chal:e=>{location.hash='challenge-'+e.id},cgrp:e=>{cgrp=e.id;draw()},
+ wo:async()=>{await loadPlaces();openForm('wo',{ids:inChal(cid).filter(p=>!ortVal(p)).map(p=>p.id)})},
+ unhide:()=>run(async()=>{for(const c of chals.filter(c=>c.hidden))await db.doc('challenges/'+c.id).update({hidden:false})}),
  async fdel(e,b){const{c,d}=form;if(c==='trip')return ask();
   if(c==='photos'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich für alle löschen?';return}b.disabled=true;if(await run(()=>db.doc('photos/'+d.id).delete())){$('#dlg').close();assets?.delete(d.asset).catch(()=>{});toast('Foto gelöscht.')}else b.disabled=false;return}
+  if(c==='challenges'){const o=chals.find(x=>x.id===d.id),ref=db.doc('challenges/'+d.id),{id,fix,...x}=d;if(await run(()=>d.fix?ref.set({...x,hidden:true}):ref.delete())){$('#dlg').close();location.hash='fotochallenges';toast(d.fix?'Challenge ausgeblendet.':inChal(d.id).length?'Challenge gelöscht. Ihre Fotos bleiben erhalten.':'Challenge gelöscht.',()=>o?ref.set(strip(o)):ref.delete())}return}
   if(c==='rubrics'){const o=strip(rubrics.find(x=>x.id===d.id)||d),ref=db.doc('rubrics/'+d.id);if(await run(()=>ref.delete())){$('#dlg').close();goHome();toast('Rubrik gelöscht. Ihre Fotos liegen jetzt unter „Ohne Rubrik“.',()=>ref.set(o))}return}
   const L=docsOf(d);if(L.length){if(!assets){$('#ferr').textContent=NODEL;return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`Wirklich samt ${L.length===1?'Dokument':L.length+' Dokumenten'} löschen?`;return}
    b.disabled=true;if(await run(()=>col(c).doc(d.id).delete())){$('#dlg').close();dropDocs(L);toast('Gelöscht.')}else b.disabled=false;return}
@@ -1032,6 +1143,8 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();const id=ev.ta
   if(id==='qpack'){const i=$('#q-text'),text=i.value.trim();if(!text)return i.focus();const x={text,cat:$('#q-cat').value,who:$('#q-who').value,done:false};i.value='';i.focus();if(!await run(()=>col('pack').doc(uid()).set(x))&&!i.value)i.value=text}});
 document.addEventListener('change',async ev=>{const i=ev.target;
   if(i.id==='addpics'){const f=[...i.files],r=rid;i.value='';if(f.length&&await run(()=>store(f,{rubric:r})))toast(f.length===1?'Foto hinzugefügt.':f.length+' Fotos hinzugefügt.')}
+  if(i.dataset.chal){const f=[...i.files],k=i.dataset.chal==='cam';i.value='';if(f.length)await collect(f,cid,k)}
+  if(i.dataset.ort){const f=[...i.files],v=i.dataset.ort;i.value='';if(f.length&&await run(()=>store(f,async x=>({day:await shotDay(x),...ortDoc(v)}))))toast(f.length===1?'Foto hinzugefügt.':f.length+' Fotos hinzugefügt.')}
   if(i.matches('[data-new]')){const b=i.closest('fieldset').querySelector('.new');b.querySelectorAll('img').forEach(x=>URL.revokeObjectURL(x.src));b.hidden=!i.files.length;b.replaceChildren(...[...i.files].map(f=>{const l=document.createElement('label'),m=new Image();m.src=URL.createObjectURL(f);m.alt=f.name;l.append(m);return l}));i.closest('fieldset').querySelectorAll('[type=radio]').forEach(x=>x.checked=false)}
   if(i.matches('[data-docs]')){const q=i.closest('fieldset').querySelector('.picked');q.hidden=!i.files.length;q.textContent='Wird beim Speichern angehängt: '+[...i.files].map(f=>f.name).join(', ')}
   if(i.type==='radio'){const n=i.closest('fieldset')?.querySelector('[data-new]');if(n?.files.length){n.value='';n.closest('fieldset').querySelector('.new').hidden=true}}});
@@ -1041,7 +1154,7 @@ addEventListener('hashchange',route);
 /* ---------- Start ---------- */
 async function start(s){
   s=s||{};draft=s.draft||{};sugg=s.sugg||null;let again=s.form;
-  const m=location.hash.match(/^#([a-z]+)-([a-z0-9]+)$/);if(m&&TABS.some(x=>x[0]===m[1])){tab=m[1];tid=m[2]}else if(m?.[1]==='rubrik')rid=m[2];else if(location.hash==='#archiv-reisen')arch=true;
+  const m=location.hash.match(/^#([a-z]+)-([a-z0-9]+)$/);if(m&&TABS.some(x=>x[0]===m[1])){tab=m[1];tid=m[2]}else if(m?.[1]==='rubrik')rid=m[2];else if(cOf(m))cid=cOf(m);else if(location.hash==='#archiv-reisen')arch=true;
   else if(s.tid){tid=s.tid;tab=s.tab||'route'}
   if(s.planner&&tid===s.tid)planner=true;
   draw();late();
@@ -1054,7 +1167,7 @@ async function start(s){
   if(!db){clearTimeout(slow);loaded=true;canWrite=false;draw(true);$('main').innerHTML='';info('Der Speicher ist hier nicht verfügbar. Öffnet den Reiseplaner nicht im privaten Modus.');return}
   db.collection('trips').onSnapshot(q=>{trips=docs(q);if(!q.metadata.fromCache){loaded=true;if(!tid)fine()}else if(q.size)loaded=true;
     soon()},e=>{fine();info(why(e))});
-  for(const[c,f]of[['rubrics',L=>rubrics=L],['photos',L=>photos=L]])db.collection(c).onSnapshot(q=>{f(docs(q));seen[c]=seen[c]||!q.metadata.fromCache||q.size>0;rl=!!(seen.rubrics&&seen.photos);soon()},e=>{info(why(e))});
+  for(const[c,f]of[['rubrics',L=>rubrics=L],['photos',L=>photos=L],['challenges',L=>chals=L]])db.collection(c).onSnapshot(q=>{f(docs(q));seen[c]=seen[c]||!q.metadata.fromCache||q.size>0;rl=!!(seen.rubrics&&seen.photos);soon()},e=>{info(why(e))});
   watch();
   if(again){const iv=setInterval(()=>{if(again.c==='trip'&&!again.id||ROOT.includes(again.c)&&rl||trip()&&SUBS.every(x=>ready[x])){clearInterval(iv);const d=again.id?find(again.c,again.id):again.pre||{};if(d&&!form)openForm(again.c,d,again.raw,again.from)}},150);setTimeout(()=>clearInterval(iv),15000)}
 }
