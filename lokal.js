@@ -138,15 +138,32 @@
     } catch { if (d.isConnected) d.innerHTML = '<h2>Das hat nicht geklappt</h2><p>Die Sicherung konnte nicht erstellt werden. Schließt die App und versucht es noch einmal.</p><div class="foot"><button class="go" data-zu>In Ordnung</button></div>'; }
   }
   function pruefe(j) {
-    if (j?.art !== 'reiseplaner' || j.v !== 1 || !j.docs || typeof j.docs !== 'object' || !Array.isArray(j.dateien)) throw Error('Das ist keine Sicherung des Reiseplaners.');
+    if (!['reiseplaner', 'reiseplaner-ergaenzung'].includes(j?.art) || j.v !== 1 || !j.docs || typeof j.docs !== 'object' || !Array.isArray(j.dateien)) throw Error('Das ist keine Sicherung des Reiseplaners.');
     for (const [p, d] of Object.entries(j.docs)) if (!PFAD.test(p) || !d || typeof d !== 'object' || Array.isArray(d)) throw Error('Die Sicherung ist beschädigt.');
     for (const f of j.dateien) if (!/^[\w-]{1,80}$/.test(f?.id) || !/^image\/[\w.+-]+$|^application\/pdf$/.test(f.t) || typeof f.b !== 'string') throw Error('Die Sicherung ist beschädigt.');
     return j;
+  }
+  // Fügt neue Reisen hinzu. Was schon auf dem Gerät ist, bleibt unverändert.
+  async function ergaenzen(j, d) {
+    const neu = Object.keys(j.docs).filter(p => /^trips\/[^/]+$/.test(p) && !docs.has(p)).sort((a, b) => (j.docs[a].start || '').localeCompare(j.docs[b].start || ''));
+    const alt = Object.keys(j.docs).filter(p => /^trips\/[^/]+$/.test(p)).length - neu.length;
+    if (!neu.length) { d.close(); return hinweis('Schon alles da', 'Alle Reisen aus dieser Datei sind bereits auf diesem Gerät. Es wurde nichts verändert.'); }
+    d.innerHTML = `<h2>${neu.length === 1 ? 'Eine Reise' : neu.length + ' Reisen'} hinzufügen?</h2><ul>${neu.map(p => `<li>${esc(j.docs[p].name || 'Ohne Namen')}</li>`).join('')}</ul><p>Alles, was schon auf diesem Gerät ist, bleibt unverändert.${alt ? ` ${alt === 1 ? 'Eine Reise ist' : alt + ' Reisen sind'} schon da und ${alt === 1 ? 'wird' : 'werden'} übersprungen.` : ''}</p><div class="foot"><button class="go" data-l>Hinzufügen</button><button data-zu>Abbrechen</button></div>`;
+    d.querySelector('[data-l]').onclick = async () => {
+      const D = Object.entries(j.docs).filter(([p]) => neu.some(n => p === n || p.startsWith(n + '/')));
+      d.innerHTML = '<h2>Reisen hinzufügen</h2><p>Wird gespeichert …</p>';
+      try {
+        const text = JSON.stringify(D), F = j.dateien.filter(f => text.includes(f.id)).map(f => ({ id: f.id, x: { t: f.t, b: bytes(f.b) } }));
+        await schreibe(['eintraege', 'dateien'], t => { for (const [p, v] of D) t.objectStore('eintraege').put(v, p); for (const f of F) t.objectStore('dateien').put(f.x, f.id); });
+        funk?.postMessage(1); location.reload();
+      } catch (e) { d.close(); hinweis('Das hat nicht geklappt', 'Es wurde nichts verändert. Versucht es noch einmal.'); }
+    };
   }
   async function einspielen(file) {
     let j; const d = dlg('<h2>Daten einspielen</h2><p>Die Datei wird gelesen …</p>');
     try { await bereit; try { j = JSON.parse(await file.text()); } catch { throw Error('Das ist keine Sicherung des Reiseplaners.'); } pruefe(j); } catch (e) { d.close(); return hinweis('Das hat nicht geklappt', e.message); }
     const reisen = Object.keys(j.docs).filter(p => /^trips\/[^/]+$/.test(p)).map(p => j.docs[p].name || 'Ohne Namen'), da = [...docs.keys()].filter(p => /^trips\/[^/]+$/.test(p)).length;
+    if (j.art === 'reiseplaner-ergaenzung') return ergaenzen(j, d);
     const los = async () => {
       d.innerHTML = '<h2>Daten einspielen</h2><p>Wird gespeichert …</p>';
       try {
