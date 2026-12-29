@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ead9b4">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Reiseplaner"><meta name="mobile-web-app-capable" content="yes">
-<script src="lokal.js?v=4a9b2c5b91"></script>
+<script src="lokal.js?v=a8c3887869"></script>
 <style>
 :root{color-scheme:light;
 --band:#ead9b4;--bandink:#1d1712;--bg:#f6ecd5;--ink:#1d1712;--mute:#5e5038;
@@ -134,7 +134,7 @@ main{padding-block:28px 96px}
 .big{font:700 clamp(40px,8vw,64px)/1 var(--num);font-variant-numeric:lining-nums tabular-nums}
 .two{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-bottom:40px}
 .cat{display:grid;grid-template-columns:128px minmax(0,1fr) 96px;gap:12px;align-items:center;padding-block:5px}
-.cat .bar{margin:0}.regler form>div{display:flex;gap:10px;margin:6px 0 4px}.regler form input{flex:1;min-width:0;font-size:20px;font-weight:700}.bz{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:700 15px/1.3 var(--num);color:var(--ink)}.bz span{padding:3px 10px;border-radius:3px;border:1.5px solid var(--ink)}.bz.offen span{background:var(--act);border-color:var(--act);color:#fff}.bz.ja span::before{content:'✓ '}.bz.leer span{border-style:dashed;color:var(--mute);border-color:var(--mute)}.stand{margin-top:14px}.stand p{display:flex;justify-content:space-between;align-items:center;margin:0}.stand .bz{min-height:36px}.sb{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--soft);margin-bottom:6px}.sb .ja{background:var(--ink)}.sb .offen{background:var(--act)}.kg{margin-top:34px}.kg h3{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin:0}.rrest{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;justify-content:space-between;min-height:48px}.rg{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:0 12px;align-items:center;padding-block:10px 12px;border-top:1px solid var(--line)}.rg label{font-weight:700}.rg input.num{text-align:right;width:100%}.rg input[type=range]{grid-column:1/-1;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;accent-color:var(--act)}.rg p{grid-column:1/-1;margin:0}.cat .num{text-align:right}
+.cat .bar{margin:0}.regler form>div{display:flex;gap:10px;margin:6px 0 4px}.regler form input{flex:1;min-width:0;font-size:20px;font-weight:700}.bz{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:700 15px/1.3 var(--num);color:var(--ink)}.bz span{padding:3px 10px;border-radius:3px;border:1.5px solid var(--ink)}.bz.offen span{background:var(--act);border-color:var(--act);color:#fff}.bz.ja span::before{content:'✓ '}.bz.leer span{border-style:dashed;color:var(--mute);border-color:var(--mute)}.stand{margin-top:14px}.stand p{display:flex;justify-content:space-between;align-items:center;margin:0}.stand .bz{min-height:36px}.sb{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--soft);margin-bottom:6px}.sb .ja{background:var(--ink)}.sb .offen{background:var(--act)}.kg{margin-top:34px}.kg h3{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin:0}.rrest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;border-top:3px solid var(--ink);margin-top:4px;padding-top:12px;font-weight:700}.rrest b{font-size:20px}.rrest p{grid-column:1/-1;margin:0;font-weight:400}.rrest p.err{font-weight:700}.rg{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:0 12px;align-items:center;padding-block:10px 12px;border-top:1px solid var(--line)}.rg label{font-weight:700}.rg input.num{text-align:right;width:100%}.rg input[type=range]{grid-column:1/-1;width:100%;min-height:44px;margin:0;padding:0;border:0;background:none;accent-color:var(--act)}.rg p{grid-column:1/-1;margin:0}.cat .num{text-align:right}
 .owe{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;padding-block:8px;border-bottom:1px solid var(--line)}
 .owe b{font-size:19px}
 .cost{grid-template-columns:62px minmax(0,1fr) auto auto}
@@ -307,8 +307,10 @@ const GEO={"land": "rkWlrOHrC9JpLdzDrJxEzStE5Q_B1II5CWjBuB5CEEnBmBVhB5BqB9BbA4Dr
 const TABS=[['route','Route'],['plan','Plan'],['buchungen','Buchungen'],['kosten','Kosten'],['packen','Packliste'],['ideen','Ideen'],['staedte','Städte'],['food','Foodspots'],['hotels','Hotels'],['verkehr','Verkehrsmittel'],['challenges','Challenges']];
 const BILD=['staedte','food','hotels','verkehr','challenges'];
 const SUBS=['stops','plan','costs','bookings','pack','ideas','routes','spots'];
-const CATS=['Anreise','Unterkunft','Essen','Aktivitäten','Vor Ort unterwegs','Einkäufe','Sonstiges'];
-const TYPES={Flug:['Abflug','Ankunft','Anreise'],Bahn:['Abfahrt','Ankunft','Anreise'],Bus:['Abfahrt','Ankunft','Anreise'],Fähre:['Abfahrt','Ankunft','Anreise'],Unterkunft:['Check-in','Check-out','Unterkunft'],Mietwagen:['Abholung','Rückgabe','Vor Ort unterwegs'],Restaurant:['Beginn','','Essen'],Eintritt:['Beginn','Ende','Aktivitäten'],Sonstiges:['Beginn','Ende','Sonstiges']};
+const CATS=['Verkehrsmittel','Hotels','Aktivitäten','Essen','Einkäufe','Sonstiges'],POTT=CATS.slice(0,3);
+// Ältere Einträge tragen noch die früheren Kategorien
+const kat=k=>({Anreise:'Verkehrsmittel','Vor Ort unterwegs':'Verkehrsmittel',Unterkunft:'Hotels'})[k]||(CATS.includes(k)?k:'Sonstiges');
+const TYPES={Flug:['Abflug','Ankunft','Verkehrsmittel'],Bahn:['Abfahrt','Ankunft','Verkehrsmittel'],Bus:['Abfahrt','Ankunft','Verkehrsmittel'],Fähre:['Abfahrt','Ankunft','Verkehrsmittel'],Unterkunft:['Check-in','Check-out','Hotels'],Mietwagen:['Abholung','Rückgabe','Verkehrsmittel'],Restaurant:['Beginn','','Essen'],Eintritt:['Beginn','Ende','Aktivitäten'],Sonstiges:['Beginn','Ende','Sonstiges']};
 const PCATS=['Vorher erledigen','Dokumente','Kleidung','Bad und Apotheke','Technik','Sonstiges'];
 const CUR=['EUR','CHF','USD','GBP','DKK','SEK','NOK','PLN','CZK'];
 const PACKS={
@@ -461,7 +463,7 @@ const dropDocs=L=>L.forEach(f=>assets?.delete(f.asset).catch(()=>{}));
 const FILES='accept="image/jpeg,image/png,image/webp,image/gif"';
 
 /* ---------- Rechnen ---------- */
-const spend=()=>[...(data.costs||[]).filter(c=>c.kind!=='transfer'),...(data.bookings||[]).filter(b=>b.amount>0).map(b=>({...b,cat:b.type==='Sonstiges'&&CATS.includes(b.kat)?b.kat:TYPES[b.type]?.[2]||'Sonstiges',booking:true}))];
+const spend=()=>[...(data.costs||[]).filter(c=>c.kind!=='transfer').map(c=>({...c,cat:kat(c.cat)})),...(data.bookings||[]).filter(b=>b.amount>0).map(b=>({...b,cat:b.type==='Sonstiges'&&b.kat?kat(b.kat):TYPES[b.type]?.[2]||'Sonstiges',booking:true}))];
 function balances(t){
   const b={};for(const p of t.people||[])b[p.id]=0;
   for(const c of spend()){
@@ -665,27 +667,28 @@ ideen(t){
   ${L.map(i=>`<div class="idea"><div><h3>${esc(i.title)}</h3>${i.place?`<p>${esc(i.place)}</p>`:''}${i.note?`<p class="mute">${esc(i.note)}</p>`:''}${web(i.link)?`<p><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(host(i.link))}</a></p>`:''}</div><div class="acts">${t.people?.length>1?t.people.map(p=>`<button class="vote" data-a="vote" data-id="${esc(i.id+"."+p.id)}" aria-pressed="${(i.votes||[]).includes(p.id)}"${canWrite?'':' disabled'}>${esc(p.name)}</button>`).join(''):''}${i.planned?'<span class="tag">Eingeplant</span>':i.kind==='Reiseziele'?`<button class="w" data-a="dest-idea" data-id="${i.id}">Als Ziel übernehmen</button>`:`<button class="w" data-a="plan-idea" data-id="${i.id}">Einplanen</button>`}<button class="bare w" data-a="edit" data-c="ideas" data-id="${i.id}">Ändern</button></div></div>`).join('')||'<p class="mute">Noch nichts gemerkt.</p>'}`}
 };
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return''}};
-/* Budgetregler: Gesamtbudget auf die Kategorien verteilen (t.topf, Beträge in Cent) */
-const topf=t=>Object.fromEntries(CATS.map(k=>[k,Math.max(0,Math.round(t.topf?.[k]||0))])),summe=o=>Object.values(o).reduce((a,b)=>a+b,0);
+/* Budgetregler: Gesamtbudget auf drei Töpfe verteilen (t.topf, Beträge in Cent), der Rest bleibt für alles andere */
+const topf=t=>{const T=Object.fromEntries(POTT.map(k=>[k,0]));for(const[k,v]of Object.entries(t.topf||{}))if(POTT.includes(kat(k)))T[kat(k)]+=Math.max(0,Math.round(v||0));return T},summe=o=>Object.values(o).reduce((a,b)=>a+b,0);
 const skala=(o,neu)=>{const s=summe(o);if(!s||s<=neu)return o;let r=neu;const n=Object.fromEntries(Object.entries(o).map(([k,v])=>{const x=Math.floor(v*neu/s);r-=x;return[k,x]})),g=Object.keys(n).sort((a,b)=>n[b]-n[a])[0];n[g]+=r;return n};
 const schritt=b=>b<50000?100:1000;
-const frei=(t,f)=>f>0?`Noch ${cash(f,t.cur)} zu verteilen`:f<0?`${cash(-f,t.cur)} zu viel verteilt`:'Alles verteilt';
+const frei=(t,f)=>f<0?`${cash(-f,t.cur)} zu viel verteilt`:cash(f,t.cur);
 const zuTopf=(t,plan,aus)=>`${cash(aus,t.cur)} ausgegeben oder gebucht${plan?aus>plan?`, ${cash(aus-plan,t.cur)} drüber`:`, noch ${cash(plan-aus,t.cur)}`:''}`;
+const zuRest=(t,f,u)=>u?`${cash(u,t.cur)} ausgegeben oder gebucht, ${u>f?cash(u-Math.max(0,f),t.cur)+' drüber':'noch '+cash(f-u,t.cur)}`:f>0&&days(t).length?`${cash(Math.floor(f/days(t).length),t.cur)} pro Reisetag`:'';
 function stand(t,S){
   const g=k=>S.filter(c=>bez(c)===k).reduce((a,c)=>a+c.amount,0),j=g('ja'),o=g('offen'),u=g(''),n=j+o+u;if(!n)return'';
   return`<div class="stand"><div class="sb" aria-hidden="true"><i class="ja" style="width:${j/n*100}%"></i><i class="offen" style="width:${o/n*100}%"></i></div><p><span class="bz ja"><span>Bezahlt</span></span><b class="num">${esc(cash(j,t.cur))}</b></p><p><span class="bz offen"><span>Noch zu zahlen</span></span><b class="num">${esc(cash(o,t.cur))}</b></p>${u?`<p><span class="bz leer"><span>Nicht angegeben</span></span><b class="num">${esc(cash(u,t.cur))}</b></p>`:''}</div>`;
 }
 function regler(t,S){
-  const T=topf(t),f=(t.budget||0)-summe(T),dis=canWrite?'':' disabled',A=k=>S.filter(c=>c.cat===k).reduce((a,c)=>a+c.amount,0);
+  const T=topf(t),f=(t.budget||0)-summe(T),dis=canWrite?'':' disabled',A=k=>S.filter(c=>c.cat===k).reduce((a,c)=>a+c.amount,0),u=CATS.slice(3).reduce((a,k)=>a+A(k),0);
   return`<section class="regler"><h3>Budget verteilen</h3><form id="qbud" class="w"><label for="b-total">Gesamtbudget (${esc(t.cur||'EUR')})</label><div><input id="b-total" inputmode="decimal" autocomplete="off" placeholder="z. B. 6.000" value="${esc(t.budget?plain(t.budget):'')}"><button class="go">Übernehmen</button></div></form>
-  ${t.budget?`<div class="rrest"><b id="b-frei" class="num${f<0?' err':''}" aria-live="polite">${esc(frei(t,f))}</b>${f>0&&canWrite?'<button class="bare" data-a="restbud">Rest verteilen</button>':''}</div>${CATS.map((k,i)=>{const a=A(k),v=T[k];return`<div class="rg" data-rg="${i}" data-aus="${a}"><label for="rt${i}">${k}</label><input class="num" id="rt${i}" data-topf="${i}" inputmode="decimal" autocomplete="off" aria-label="${k}, geplanter Betrag" value="${plain(v)}"${dis}><input type="range" data-topf="${i}" min="0" max="${t.budget}" step="${schritt(t.budget)}" value="${v}" aria-label="${k}" aria-valuetext="${esc(cash(v,t.cur))}"${dis}><p class="small ${v&&a>v?'err':'mute'}">${esc(zuTopf(t,v,a))}</p></div>`}).join('')}`:`<p class="mute">Tragt euer Gesamtbudget ein. Danach verteilt ihr es mit Reglern auf ${CATS.slice(0,-1).join(', ')} und ${CATS.at(-1)}.</p>`}</section>`;
+  ${t.budget?`${POTT.map((k,i)=>{const a=A(k),v=T[k];return`<div class="rg" data-rg="${i}" data-aus="${a}"><label for="rt${i}">${k}</label><input class="num" id="rt${i}" data-topf="${i}" inputmode="decimal" autocomplete="off" aria-label="${k}, geplanter Betrag" value="${plain(v)}"${dis}><input type="range" data-topf="${i}" min="0" max="${t.budget}" step="${schritt(t.budget)}" value="${v}" aria-label="${k}" aria-valuetext="${esc(cash(v,t.cur))}"${dis}><p class="small ${v&&a>v?'err':'mute'}">${esc(zuTopf(t,v,a))}</p></div>`}).join('')}<div class="rrest" data-aus="${u}"><span>Übrig für Essen, Einkäufe und Sonstiges</span><b id="b-frei" class="num${f<0?' err':''}" aria-live="polite">${esc(frei(t,f))}</b><p class="small ${u>f?'err':'mute'}">${esc(zuRest(t,f,u))}</p></div>`:`<p class="mute">Tragt euer Gesamtbudget ein. Danach verteilt ihr es mit Reglern auf Verkehrsmittel, Hotels und Aktivitäten. Der Rest bleibt für Essen, Einkäufe und Sonstiges.</p>`}</section>`;
 }
 function reglerZeigen(t,i,v,auch){
-  const T=topf(t),k=CATS[i],n=document.querySelector(`[data-rg="${i}"]`);if(!n)return T;
+  const T=topf(t),k=POTT[i],n=document.querySelector(`[data-rg="${i}"]`);if(!n)return T;
   T[k]=Math.max(0,Math.min(v,Math.max(0,(t.budget||0)-summe(T)+T[k])));
   const [x,y]=n.querySelectorAll('[data-topf]'),a=+n.dataset.aus,p=n.querySelector('p'),f=t.budget-summe(T);
   y.value=T[k];y.setAttribute('aria-valuetext',cash(T[k],t.cur));if(auch!==x)x.value=plain(T[k]);p.textContent=zuTopf(t,T[k],a);p.className='small '+(T[k]&&a>T[k]?'err':'mute');
-  const e=$('#b-frei');e.textContent=frei(t,f);e.classList.toggle('err',f<0);const b=$('[data-a=restbud]');if(b)b.hidden=f<=0;return T;
+  const e=$('#b-frei');e.textContent=frei(t,f);e.classList.toggle('err',f<0);const u=+e.parentNode.dataset.aus,q=e.nextElementSibling;q.textContent=zuRest(t,f,u);q.className='small '+(u>f?'err':'mute');return T;
 }
 const reglerWert=(t,e)=>{if(e.type!=='range'){const c=cents(e.value);return Number.isFinite(c)?c||0:null}const v=+e.value,s=schritt(t.budget);return v+s>t.budget?t.budget:v};
 function budget(t,big){
@@ -935,7 +938,7 @@ plan:{n:['In den Plan eintragen','Eintrag ändern'],raw:d=>({title:d.title,day:d
 bookings:{n:['Buchung eintragen','Buchung ändern'],raw:(d,t)=>({type:d.type||'Unterkunft',title:d.title,day:d.day||(d.id?'':t.start),time:d.time,endDay:d.endDay,endTime:d.endTime,place:d.place,code:d.code,link:d.link,money:money(t,d),payer:d.payer||t.people?.[0]?.id,split:d.split||(t.people||[]).map(p=>p.id),bez:d.id?d.bez||'':d.bez||'offen',note:d.note,docs:{keep:docsOf(d),files:[]}}),
  f:t=>[{k:'type',l:'Art',t:'select',o:Object.keys(TYPES),h:1},{k:'title',l:'Bezeichnung',p:'z. B. Hotel Seeblick',h:1,max:120},{k:'day',l:'Beginn, Abfahrt oder Check-in',t:'date',h:1},{k:'time',l:'Uhrzeit',t:'time',h:1},{k:'endDay',l:'Ende, Ankunft oder Check-out',t:'date',h:1},{k:'endTime',l:'Uhrzeit',t:'time',h:1},{k:'place',l:'Adresse oder Ort',max:200},{k:'code',l:'Buchungsnummer',h:1,max:60},{k:'link',l:'Link zur Buchung',h:1,p:'https://',m:'url'},{k:'money',l:'Preis (zählt zu den Kosten)',t:'money'},{k:'bez',l:'Zahlung',t:'select',o:[['offen','Noch zu zahlen'],['ja','Bezahlt'],['','Nicht angegeben']]},...share(t),{k:'docs',l:'Tickets und Dokumente',t:'docs'},{k:'note',l:'Notiz',t:'area'},{t:'hint',l:'Bitte keine Kreditkarten- oder Ausweisdaten eintragen. Alle, die den Reiseplaner öffnen können, sehen diese Angaben und Dokumente.'}],
  doc(r,t){const title=need(r.title,'Gebt der Buchung eine Bezeichnung.');if(r.endDay&&r.day&&r.endDay<r.day)throw Error('Das Ende liegt vor dem Beginn.');if(r.type==='Unterkunft'&&r.day&&!r.endDay)throw Error('Tragt für die Unterkunft auch den Check-out ein.');if(r.link.trim()&&!web(r.link.trim()))throw Error('Der Link muss mit https:// beginnen.');const m=conv(t,r.money);return{type:r.type,title,day:r.day,time:r.time,endDay:r.endDay,endTime:r.endTime,place:r.place.trim(),code:r.code.trim(),link:r.link.trim(),note:r.note.trim(),bez:r.bez,...m,...(m.amount?shareDoc(t,r):{payer:r.payer||t.people[0].id,split:r.split||t.people.map(p=>p.id)})}}},
-costs:{n:['Ausgabe eintragen','Ausgabe ändern'],raw:(d,t)=>({title:d.title,money:money(t,d.id?d:{orig:null,amount:0}),day:d.day||today(),cat:d.cat||lastAdd.cat||'Essen',payer:d.payer||(t.people?.some(p=>p.id===lastAdd.payer)?lastAdd.payer:t.people?.[0]?.id),split:d.split||(t.people||[]).map(p=>p.id),bez:d.bez||'ja'}),
+costs:{n:['Ausgabe eintragen','Ausgabe ändern'],raw:(d,t)=>({title:d.title,money:money(t,d.id?d:{orig:null,amount:0}),day:d.day||today(),cat:kat(d.cat||lastAdd.cat||'Essen'),payer:d.payer||(t.people?.some(p=>p.id===lastAdd.payer)?lastAdd.payer:t.people?.[0]?.id),split:d.split||(t.people||[]).map(p=>p.id),bez:d.bez||'ja'}),
  f:t=>[{k:'money',l:'Betrag',t:'money'},{k:'title',l:'Wofür?',p:'z. B. Abendessen',max:120},{k:'cat',l:'Kategorie',t:'select',o:CATS,h:1},{k:'day',l:'Datum',t:'date',h:1},{k:'bez',l:'Zahlung',t:'select',o:[['ja','Bezahlt'],['offen','Noch zu zahlen']]},...share(t)],
  doc(r,t){const m=conv(t,r.money,1);lastAdd={cat:r.cat,payer:r.payer};return{title:need(r.title,'Tragt ein, wofür das Geld war.'),cat:r.cat,day:r.day,bez:r.bez,...m,...shareDoc(t,r)}}},
 pack:{n:['Eintrag hinzufügen','Eintrag ändern'],raw:d=>({text:d.text,cat:d.cat,who:d.who||''}),f:t=>[{k:'text',l:'Eintrag',max:120},{k:'cat',l:'Kategorie',t:'select',o:PCATS,h:1},{k:'who',l:'Für wen',t:'select',o:[['','Alle'],...(t.people||[]).map(p=>[p.id,p.name])],h:1}],doc:r=>({text:need(r.text,'Der Eintrag ist leer.'),cat:r.cat,who:r.who})},
@@ -1257,9 +1260,6 @@ const A={...RA,
  async wipe(e,b){const D=[trip(),...(data.bookings||[])].flatMap(docsOf);if(D.length&&!assets){$('#ferr').textContent=NODEL.replace('Buchung','Reise');return}b.disabled=true;const id=tid,L=SUBS.flatMap(s=>(data[s]||[]).map(x=>`trips/${id}/${s}/${x.id}`));try{for(const p of L)await db.doc(p).delete();await db.doc('trips/'+id).delete();dropDocs(D);$('#dlg').close();goHome();toast('Reise gelöscht.')}catch(x){$('#ferr').textContent=why(x);b.disabled=false}},
  'p-add':(e,b)=>{b.insertAdjacentHTML('beforebegin',prow({id:uid(),name:''}));b.previousElementSibling.querySelector('input').focus()},'p-del':(e,b)=>b.parentElement.remove(),
  async bez(e){const c=(data[e.c]||[]).find(x=>x.id===e.id);if(!c)return;const alt=c.bez||'',neu=bez(c)==='ja'?'offen':'ja',ref=col(e.c).doc(e.id);if(await run(()=>ref.update({bez:neu})))toast(neu==='ja'?`„${c.title}“ ist bezahlt.`:`„${c.title}“ ist noch zu zahlen.`,()=>ref.update({bez:alt}))},
- async restbud(){const t=trip(),T=topf(t),f=t.budget-summe(T);if(f<=0)return;const alt={...T},S=spend();let W=CATS.map(k=>T[k]);if(!W.some(Boolean))W=CATS.map(k=>S.filter(c=>c.cat===k).reduce((a,c)=>a+c.amount,0));
-  if(!W.some(Boolean))W=CATS.map(()=>1);const g=W.reduce((a,b)=>a+b,0);let r=f;CATS.forEach((k,i)=>{const x=Math.floor(f*W[i]/g);T[k]+=x;r-=x});T[CATS[W.indexOf(Math.max(...W))]]+=r;
-  if(await run(()=>db.doc('trips/'+t.id).update({topf:T})))toast('Rest verteilt.',()=>db.doc('trips/'+t.id).update({topf:alt}))},
  zuort:e=>[...document.querySelectorAll('.stadt[data-ort]')].find(x=>x.dataset.ort===e.id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),
  jump:e=>$(`[data-day="${e.id}"].day`)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),
  del:e=>remove(e.c,e.id),
@@ -1290,8 +1290,8 @@ document.addEventListener('change',async ev=>{const i=ev.target;
   if(i.type==='radio'){const n=i.closest('fieldset')?.querySelector('[data-new]');if(n?.files.length){n.value='';n.closest('fieldset').querySelector('.new').hidden=true}}});
 $('#dlg').addEventListener('close',()=>{form=null;$('#dlg').innerHTML=''});
 document.addEventListener('input',e=>{if(e.target.type==='range'&&e.target.dataset.topf)reglerZeigen(trip(),+e.target.dataset.topf,reglerWert(trip(),e.target))});
-document.addEventListener('change',async e=>{const i=e.target,t=trip();if(!i.dataset?.topf||!t)return;const v=reglerWert(t,i);if(v===null||v<0){toast('Bitte einen gültigen Betrag eingeben, zum Beispiel 800.');i.value=plain(topf(t)[CATS[i.dataset.topf]]);return}
-  const T=reglerZeigen(t,+i.dataset.topf,v);if(i.type!=='range'&&T[CATS[i.dataset.topf]]<v)toast(`Mehr als ${cash(T[CATS[i.dataset.topf]],t.cur)} ist nicht mehr frei. Verkleinert zuerst einen anderen Posten.`);await run(()=>db.doc('trips/'+t.id).update({topf:T}))});
+document.addEventListener('change',async e=>{const i=e.target,t=trip();if(!i.dataset?.topf||!t)return;const v=reglerWert(t,i);if(v===null||v<0){toast('Bitte einen gültigen Betrag eingeben, zum Beispiel 800.');i.value=plain(topf(t)[POTT[i.dataset.topf]]);return}
+  const T=reglerZeigen(t,+i.dataset.topf,v);if(i.type!=='range'&&T[POTT[i.dataset.topf]]<v)toast(`Mehr als ${cash(T[POTT[i.dataset.topf]],t.cur)} ist nicht mehr frei. Verkleinert zuerst einen anderen Posten.`);await run(()=>db.doc('trips/'+t.id).update({topf:T}))});
 document.addEventListener('focusout',e=>{if(e.target.matches?.('.regler input')&&!e.relatedTarget?.matches?.('.regler input'))setTimeout(soon)});
 addEventListener('hashchange',route);
 
