@@ -138,6 +138,7 @@
     } catch { if (d.isConnected) d.innerHTML = '<h2>Das hat nicht geklappt</h2><p>Die Sicherung konnte nicht erstellt werden. Schließt die App und versucht es noch einmal.</p><div class="foot"><button class="go" data-zu>In Ordnung</button></div>'; }
   }
   function pruefe(j) {
+    if (/^reiseplaner-/.test(j?.art) && j.art !== 'reiseplaner-ergaenzung') throw Error('Diese Datei braucht eine neuere Version der App. Tippt ganz unten auf „Nach Update suchen“ und spielt sie danach noch einmal ein.');
     if (!['reiseplaner', 'reiseplaner-ergaenzung'].includes(j?.art) || j.v !== 1 || !j.docs || typeof j.docs !== 'object' || !Array.isArray(j.dateien)) throw Error('Das ist keine Sicherung des Reiseplaners.');
     for (const [p, d] of Object.entries(j.docs)) if (!PFAD.test(p) || !d || typeof d !== 'object' || Array.isArray(d)) throw Error('Die Sicherung ist beschädigt.');
     for (const f of j.dateien) if (!/^[\w-]{1,80}$/.test(f?.id) || !/^image\/[\w.+-]+$|^application\/pdf$/.test(f.t) || typeof f.b !== 'string') throw Error('Die Sicherung ist beschädigt.');
@@ -180,7 +181,8 @@
   const eigen = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const tafel = leer => `<section class="ltafel">${eigen ? '' : '<h2>Als App aufs Handy</h2><p>Öffnet diese Seite in Safari, tippt auf Teilen und dann auf „Zum Home-Bildschirm“. Spielt eure Daten erst danach in der App ein, denn sie hat einen eigenen Speicher.</p>'}
   <h2>Daten auf diesem Gerät</h2><p>${leer ? 'Ihr habt schon eine Sicherung? Spielt sie hier ein.' : 'Eure Reisen, Fotos und Tickets liegen nur auf diesem Gerät. Sichert sie nach größeren Änderungen. Mit derselben Datei bringt ihr auch das zweite Handy auf den gleichen Stand.'}</p>
-  <div class="foot"><label class="btn${leer ? ' go' : ''}">Daten einspielen<input class="vh" type="file" data-lokal="ein"></label>${leer ? '' : '<button data-lokal="sichern">Daten sichern</button>'}</div></section>`;
+  <div class="foot"><label class="btn${leer ? ' go' : ''}">Daten einspielen<input class="vh" type="file" data-lokal="ein"></label>${leer ? '' : '<button data-lokal="sichern">Daten sichern</button>'}</div>
+  <h2>App-Version</h2><p>Stand vom 29.12.2026, 10:17 Uhr. Neue Versionen lädt die App beim Öffnen selbst, eure Daten bleiben dabei erhalten.</p><div class="foot"><button data-lokal="neu">Nach Update suchen</button></div></section>`;
   document.addEventListener('click', e => {
     const f = e.target.closest?.('[data-datei]'); if (f) { e.preventDefault(); zeige(f.dataset.datei, f.textContent.trim()); }
     if (e.target.closest?.('[data-lokal=sichern]')) sichern();
@@ -189,5 +191,25 @@
 
   window.Lokal = { url: id => urls.get(id) || '', tafel };
   window.claude = { use: async n => { if (n === 'db') { await bereit; return db; } if (n === 'assets') { await bereit; return assets; } return null; } };
-  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+
+  /* Neue Fassungen: bei jedem Öffnen und jeder Rückkehr nachsehen. Direkt nach dem Start lädt die App sie selbst, sonst fragt eine Leiste (nach der Kamera darf nichts verloren gehen). */
+  const sw = navigator.serviceWorker; let reg = null, frisch = Date.now(), beruehrt = false, neu = false;
+  for (const x of ['pointerdown', 'keydown']) addEventListener(x, () => { beruehrt = true; }, true);
+  const melden = () => {
+    if (!beruehrt && Date.now() - frisch < 15000 && !document.querySelector('dialog[open]')) return location.reload();
+    if (document.querySelector('.lneu')) return;
+    const b = document.createElement('div'); b.className = 'lneu'; b.setAttribute('role', 'status'); b.innerHTML = '<span>Eine neue Version ist da.</span><button class="go">Jetzt laden</button>'; b.querySelector('button').onclick = () => location.reload(); document.body.append(b);
+  };
+  const nachsehen = async () => { if (!reg) return false; await reg.update(); const w = reg.installing || reg.waiting; if (!w) return neu; await new Promise(z => { const f = () => /activated|redundant/.test(w.state) && z(); w.addEventListener('statechange', f); f(); }); return w.state === 'activated'; };
+  if (sw) {
+    let hatte = !!sw.controller;
+    sw.addEventListener('controllerchange', () => { if (hatte) { neu = true; melden(); } hatte = true; });
+    addEventListener('load', async () => { try { reg = await sw.register('./sw.js', { updateViaCache: 'none' }); if (hatte) await nachsehen(); } catch {} });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { frisch = 0; if (neu) melden(); else nachsehen().catch(() => {}); } });
+  }
+  document.addEventListener('click', async e => {
+    const b = e.target.closest?.('[data-lokal=neu]'); if (!b) return; b.disabled = true; b.textContent = 'Wird gesucht …';
+    try { if (await nachsehen()) return location.reload(); hinweis('Alles aktuell', 'Ihr habt schon die neueste Version der App.'); } catch { hinweis('Keine Verbindung', 'Die App konnte nicht nach einer neuen Version suchen. Prüft das Internet und versucht es noch einmal.'); }
+    b.disabled = false; b.textContent = 'Nach Update suchen';
+  });
 })();

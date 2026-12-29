@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ead9b4">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Reiseplaner"><meta name="mobile-web-app-capable" content="yes">
-<script src="lokal.js?v=373d790fd9"></script>
+<script src="lokal.js?v=3cccafe8aa"></script>
 <style>
 :root{color-scheme:light;
 --band:#ead9b4;--bandink:#1d1712;--bg:#f6ecd5;--ink:#1d1712;--mute:#5e5038;
@@ -257,6 +257,7 @@ nav .wrap{grid-template-columns:repeat(6,auto);justify-content:space-between;pad
 /* Claude-Vorschläge gibt es nur auf claude.ai */
 #qask,[data-a=seek],.ask:has([data-a=seek]),[data-a=rnew],.ask:has([data-a=rnew])>:not(.foot),.ask:has([data-a=rnew]) .small{display:none!important}.ask:has([data-a=rnew]){background:none;border:0;padding:0}
 .ltafel{margin-top:48px;padding-top:8px;border-top:2px solid var(--ink)}.ltafel h2{margin:28px 0 8px}.ltafel p{max-width:62ch;margin:0 0 14px}.ldlg p{margin:12px 0}.ldlg .foot{margin-top:18px}.ls p{margin:0}
+.lneu{position:fixed;z-index:50;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:520px;margin:auto;padding:10px 10px 10px 16px;background:var(--ink);color:var(--bg);border-radius:6px;font-weight:700}
 .ldlg{border:0;border-radius:10px;padding:22px;background:var(--bg);color:var(--ink);max-width:min(560px,calc(100vw - 32px));width:100%}.ldlg::backdrop{background:#1d1712aa}.ldlg h2{margin-top:0}
 .ldlg.voll{max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;padding:0;border-radius:0;background:#3a2f25}.ldlg.voll[open]{display:flex;flex-direction:column}
 .lk{display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--band);flex:none}.lk b{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
