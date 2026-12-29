@@ -138,11 +138,28 @@
     } catch { if (d.isConnected) d.innerHTML = '<h2>Das hat nicht geklappt</h2><p>Die Sicherung konnte nicht erstellt werden. Schließt die App und versucht es noch einmal.</p><div class="foot"><button class="go" data-zu>In Ordnung</button></div>'; }
   }
   function pruefe(j) {
-    if (/^reiseplaner-/.test(j?.art) && j.art !== 'reiseplaner-ergaenzung') throw Error('Diese Datei braucht eine neuere Version der App. Tippt ganz unten auf „Nach Update suchen“ und spielt sie danach noch einmal ein.');
-    if (!['reiseplaner', 'reiseplaner-ergaenzung'].includes(j?.art) || j.v !== 1 || !j.docs || typeof j.docs !== 'object' || !Array.isArray(j.dateien)) throw Error('Das ist keine Sicherung des Reiseplaners.');
+    if (/^reiseplaner-/.test(j?.art) && !['reiseplaner-ergaenzung', 'reiseplaner-nachtrag'].includes(j.art)) throw Error('Diese Datei braucht eine neuere Version der App. Tippt ganz unten auf „Nach Update suchen“ und spielt sie danach noch einmal ein.');
+    if (!['reiseplaner', 'reiseplaner-ergaenzung', 'reiseplaner-nachtrag'].includes(j?.art) || j.v !== 1 || !j.docs || typeof j.docs !== 'object' || !Array.isArray(j.dateien)) throw Error('Das ist keine Sicherung des Reiseplaners.');
     for (const [p, d] of Object.entries(j.docs)) if (!PFAD.test(p) || !d || typeof d !== 'object' || Array.isArray(d)) throw Error('Die Sicherung ist beschädigt.');
     for (const f of j.dateien) if (!/^[\w-]{1,80}$/.test(f?.id) || !/^image\/[\w.+-]+$|^application\/pdf$/.test(f.t) || typeof f.b !== 'string') throw Error('Die Sicherung ist beschädigt.');
+    if (j.art === 'reiseplaner-nachtrag' && (!/^[\w-]{1,80}$/.test(j.reise) || !Array.isArray(j.anhang) || !j.anhang.length || j.anhang.some(a => typeof a?.name !== 'string' || !j.dateien.some(f => f.id === a.asset)))) throw Error('Die Datei ist beschädigt.');
     return j;
+  }
+  // Legt Dokumente zu einer Reise, die schon auf dem Gerät ist. Eine ältere Fassung mit demselben Namen wird ersetzt.
+  async function nachtragen(j, d) {
+    const pfad = 'trips/' + j.reise, r = docs.get(pfad); if (!r) { d.close(); return hinweis('Die Reise fehlt', 'Die Reise zu diesen Dokumenten ist nicht auf diesem Gerät. Spielt zuerst eure Sicherung ein.'); }
+    const da = r.files || [], neu = j.anhang.filter(a => !da.some(f => f.asset === a.asset)), weg = da.filter(f => neu.some(a => a.name === f.name));
+    if (!neu.length) { d.close(); return hinweis('Schon alles da', 'Die Dokumente aus dieser Datei liegen bereits bei der Reise. Es wurde nichts verändert.'); }
+    d.innerHTML = `<h2>${neu.length === 1 ? 'Ein Dokument' : neu.length + ' Dokumente'} hinzufügen?</h2><ul>${neu.map(a => `<li>${esc(a.name)}</li>`).join('')}</ul><p>Kommt zur Reise „${esc(r.name)}“. ${weg.length ? 'Die ältere Fassung wird ersetzt, alles andere bleibt unverändert.' : 'Alles, was schon auf diesem Gerät ist, bleibt unverändert.'}</p><div class="foot"><button class="go" data-l>Hinzufügen</button><button data-zu>Abbrechen</button></div>`;
+    d.querySelector('[data-l]').onclick = async () => {
+      d.innerHTML = '<h2>Dokumente hinzufügen</h2><p>Wird gespeichert …</p>';
+      try {
+        const D = j.dateien.filter(f => neu.some(a => a.asset === f.id)).map(f => ({ id: f.id, x: { t: f.t, b: bytes(f.b) } })), r2 = { ...docs.get(pfad) };
+        r2.files = [...(r2.files || []).filter(f => !weg.some(w => w.asset === f.asset)), ...neu.map(a => ({ asset: a.asset, name: a.name }))];
+        await schreibe(['eintraege', 'dateien'], t => { t.objectStore('eintraege').put(r2, pfad); for (const f of D) t.objectStore('dateien').put(f.x, f.id); for (const w of weg) t.objectStore('dateien').delete(w.asset); });
+        funk?.postMessage(1); location.hash = 'route-' + j.reise; location.reload();
+      } catch (e) { d.close(); hinweis('Das hat nicht geklappt', 'Es wurde nichts verändert. Versucht es noch einmal.'); }
+    };
   }
   // Fügt neue Reisen hinzu. Was schon auf dem Gerät ist, bleibt unverändert.
   async function ergaenzen(j, d) {
@@ -164,6 +181,7 @@
     let j; const d = dlg('<h2>Daten einspielen</h2><p>Die Datei wird gelesen …</p>');
     try { await bereit; try { j = JSON.parse(await file.text()); } catch { throw Error('Das ist keine Sicherung des Reiseplaners.'); } pruefe(j); } catch (e) { d.close(); return hinweis('Das hat nicht geklappt', e.message); }
     const reisen = Object.keys(j.docs).filter(p => /^trips\/[^/]+$/.test(p)).map(p => j.docs[p].name || 'Ohne Namen'), da = [...docs.keys()].filter(p => /^trips\/[^/]+$/.test(p)).length;
+    if (j.art === 'reiseplaner-nachtrag') return nachtragen(j, d);
     if (j.art === 'reiseplaner-ergaenzung') return ergaenzen(j, d);
     const los = async () => {
       d.innerHTML = '<h2>Daten einspielen</h2><p>Wird gespeichert …</p>';
@@ -182,7 +200,7 @@
   const tafel = leer => `<section class="ltafel">${eigen ? '' : '<h2>Als App aufs Handy</h2><p>Öffnet diese Seite in Safari, tippt auf Teilen und dann auf „Zum Home-Bildschirm“. Spielt eure Daten erst danach in der App ein, denn sie hat einen eigenen Speicher.</p>'}
   <h2>Daten auf diesem Gerät</h2><p>${leer ? 'Ihr habt schon eine Sicherung? Spielt sie hier ein.' : 'Eure Reisen, Fotos und Tickets liegen nur auf diesem Gerät. Sichert sie nach größeren Änderungen. Mit derselben Datei bringt ihr auch das zweite Handy auf den gleichen Stand.'}</p>
   <div class="foot"><label class="btn${leer ? ' go' : ''}">Daten einspielen<input class="vh" type="file" data-lokal="ein"></label>${leer ? '' : '<button data-lokal="sichern">Daten sichern</button>'}</div>
-  <h2>App-Version</h2><p>Stand vom 29.12.2026, 10:18 Uhr. Neue Versionen lädt die App beim Öffnen selbst, eure Daten bleiben dabei erhalten.</p><div class="foot"><button data-lokal="neu">Nach Update suchen</button></div></section>`;
+  <h2>App-Version</h2><p>Stand vom 29.12.2026, 10:36 Uhr. Neue Versionen lädt die App beim Öffnen selbst, eure Daten bleiben dabei erhalten.</p><div class="foot"><button data-lokal="neu">Nach Update suchen</button></div></section>`;
   document.addEventListener('click', e => {
     const f = e.target.closest?.('[data-datei]'); if (f) { e.preventDefault(); zeige(f.dataset.datei, f.textContent.trim()); }
     if (e.target.closest?.('[data-lokal=sichern]')) sichern();
