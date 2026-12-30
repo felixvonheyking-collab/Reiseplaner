@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Reiseplaner</title>
-<meta name="description" content="Reiseplaner: Route, Tagesplan, Buchungen, Kosten und Packliste. Alle Daten bleiben auf dem Gerät.">
+<meta name="description" content="Reiseplaner: Route, Tagesplan, Buchungen, Kosten und Packliste. Die Daten liegen auf dem Gerät.">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ead9b4">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Reiseplaner"><meta name="mobile-web-app-capable" content="yes">
-<script src="lokal.js?v=2ed0a82c76"></script>
+<script src="lokal.js?v=2fe293a600"></script>
 <style>
 :root{color-scheme:light;
 --band:#ead9b4;--bandink:#1d1712;--bg:#f6ecd5;--ink:#1d1712;--mute:#5e5038;
@@ -233,6 +233,17 @@ fieldset{border:0;margin:0;padding:0}
 #wbar{position:fixed;inset:auto 0 0;z-index:19;background:var(--card);border-top:3px solid var(--ink);padding:8px 0 calc(10px + env(safe-area-inset-bottom))}#wbar[hidden],.wbtn[hidden],.wahl #heim{display:none}#wbar .wrap{display:flex;gap:8px;align-items:center}#wbar p{flex:1;margin:0}#wbar .wrap+.wrap{margin-top:2px}#wbar .wrap+.wrap button{flex:1 1 auto;padding-inline:8px}#wbar button:disabled{opacity:.45}
 .wahl main{padding-bottom:170px}.wahl #app [aria-pressed][data-id]:is([data-c=photos],[data-a=hierher]){position:relative}.wahl #app [data-c=photos][aria-pressed]::after,.wahl #app [data-a=hierher][aria-pressed]::after{content:'';position:absolute;top:8px;right:8px;width:26px;height:26px;box-sizing:border-box;border:2.5px solid var(--card);border-radius:50%;background:#2118104d;box-shadow:0 0 0 1.5px var(--ink);color:#fff;font:700 15px/21px var(--num);text-align:center}.wahl #app [aria-pressed=true]:is([data-c=photos],[data-a=hierher])::after{content:'✓';background:var(--act)}.wahl #app [aria-pressed=true]:is([data-c=photos],[data-a=hierher]) img{outline:4px solid var(--act);outline-offset:-4px;opacity:.75}
 @media(max-width:700px){.wahl .gal{columns:3;column-gap:8px}.wahl .gal button{margin-bottom:8px}.wahl .gal span,.wahl .gal small{display:none}}
+.vb{position:absolute;left:6px;top:6px;padding:1px 8px 2px;background:var(--card);border-radius:2px;font:700 14px/1.4 var(--num);color:var(--ink);box-shadow:0 0 0 1px #6b431a66}.slots button{position:relative}
+.dbox{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:20px 0 26px;padding:16px 0;border-block:2px solid var(--ink)}.dbox>div{flex:1 1 240px}.dbox h2{margin:0 0 4px}.dbox.klein{margin:16px 0;padding:10px 0;border-width:1px}.dbox details{flex-basis:100%}.dbox summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--act)}
+#duell{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);border:0;border-radius:0;background:var(--bg);color:var(--ink)}#duell[open]{display:flex;flex-direction:column}#duellt:focus{outline:none}
+.dkopf{display:grid;grid-template-columns:auto 1fr auto;align-items:center;padding:8px 6px;text-align:center;background:var(--band)}.dkopf button{color:var(--ink)}.dkopf button:disabled{visibility:hidden}
+.dstand{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:baseline;padding:10px 14px;text-align:center;font-weight:700}.dstand span{overflow-wrap:anywhere}.dstand b{font-size:38px;line-height:1;color:var(--act)}
+.dfeld{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px}.dfeld button{position:relative;height:auto;min-height:0;min-width:0;padding:6px;border:3px solid var(--line);border-radius:3px;background:var(--card);overflow:hidden;transition:opacity .2s}.dfeld img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}.dfeld .gut{border-color:var(--act);box-shadow:inset 0 0 0 3px var(--act)}.dfeld .gut::after{content:'+1';position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border:4px solid var(--card);border-radius:50%;background:var(--act);color:var(--actink);font:700 34px/76px var(--num);animation:stempel .3s ease-out}.dfeld .aus{opacity:.35}@keyframes stempel{from{transform:scale(1.7) rotate(-14deg);opacity:0}}@media(prefers-reduced-motion:reduce){.dfeld .gut::after{animation:none}.dfeld button{transition:none}}
+.dfuss{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;padding:4px 8px 10px}.dfuss button:last-child{grid-column:1/-1;justify-self:center}
+.dstart,.dende{margin:auto;padding:24px;width:min(100%,620px);max-height:100%;overflow:auto;text-align:center}.dstart p{margin:10px auto}.dstart .foot,.dende .foot{justify-content:center;margin-top:22px}.dstart h2,.dende h2{font-size:clamp(34px,9vw,56px);line-height:1.1;margin:0 0 8px}
+.dpunkte{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;max-width:none;font-size:54px;font-weight:700;color:var(--act)}.dpunkte span{font-size:18px;color:var(--ink);overflow-wrap:anywhere}.dsieg{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0}.dsieg img{width:calc((100% - 16px)/3);height:auto;aspect-ratio:1;object-fit:cover;border:4px solid var(--card);box-shadow:0 0 0 1px #6b431a66}.dliste{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}.dliste li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);text-align:left}
+.dbild{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1d1712}.dbild img{width:100%;height:100%;object-fit:contain}.dbild button{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top))}
+@media(orientation:landscape) and (max-height:500px){.dkopf{padding:0 6px}.dkopf br{display:none}.dstand{padding:2px 14px}.dstand b{font-size:26px}.dfuss{grid-template-columns:1fr auto 1fr;padding:2px 8px}.dfuss button:last-child{grid-column:2;grid-row:1}}
 .leiste{margin:0 0 20px}.leiste:not(:has(button:not([hidden]))){display:none}.ordn{margin-bottom:18px}
 #heim[hidden]{display:none}#heim:active{transform:translate(1px,2px)}#heim svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
 .weg #toast{right:88px;max-width:calc(100vw - 104px)}.weg .lneu{bottom:calc(90px + env(safe-area-inset-bottom))}.weg main{padding-bottom:116px}@media print{#heim{display:none}}
@@ -270,6 +281,7 @@ html{scroll-padding-top:116px}.day{scroll-margin-top:104px}.stadt{scroll-margin-
 /* Claude-Vorschläge gibt es nur auf claude.ai */
 #qask,[data-a=seek],.ask:has([data-a=seek]),[data-a=rnew],.ask:has([data-a=rnew])>:not(.foot),.ask:has([data-a=rnew]) .small{display:none!important}.ask:has([data-a=rnew]){background:none;border:0;padding:0}
 .ltafel{margin-top:48px;padding-top:8px;border-top:2px solid var(--ink)}.ltafel h2{margin:28px 0 8px}.ltafel p{max-width:62ch;margin:0 0 14px}.ldlg p{margin:12px 0}.ldlg .foot{margin-top:18px}.ls p{margin:0}
+.ldlg label.f{display:block;margin:12px 0}.lol{margin:14px 0;padding-left:22px}.lol li{margin:0 0 20px;padding-left:4px}.lol p{margin:6px 0 10px}.lstat.err{color:var(--red);font-weight:700}
 .lneu{position:fixed;z-index:50;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:520px;margin:auto;padding:10px 10px 10px 16px;background:var(--ink);color:var(--bg);border-radius:6px;font-weight:700}
 .ldlg{border:0;border-radius:10px;padding:22px;background:var(--bg);color:var(--ink);max-width:min(560px,calc(100vw - 32px));width:100%}.ldlg::backdrop{background:#1d1712aa}.ldlg h2{margin-top:0}
 .ldlg.voll{max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;padding:0;border-radius:0;background:#3a2f25}.ldlg.voll[open]{display:flex;flex-direction:column}
@@ -280,6 +292,7 @@ html{scroll-padding-top:116px}.day{scroll-margin-top:104px}.stadt{scroll-margin-
 <div id="app"><div class="band"><div class="wrap" style="padding-block:24px"><h1>Reiseplaner</h1><p>Reisen werden geladen …</p></div></div></div>
 <div class="wrap"><p class="note" id="info" role="status"></p></div>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<dialog id="duell" aria-labelledby="duellt"></dialog>
 <div id="wbar" role="toolbar" aria-label="Ausgewählte Fotos" hidden></div>
 <button id="heim" data-a="home" aria-label="Zur Startseite" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg></button>
 <div id="toast" role="status" hidden></div>
@@ -331,7 +344,7 @@ const KINDS=['Reiseziele','Sehenswertes','Natur und Bewegung','Essen und Trinken
 /* ---------- Zustand ---------- */
 let db=null, trips=[], loaded=false, canWrite=true, sample=null, canSearch=false;
 let arch=false, tid=null, tab='route', tch=null, tort=null, lauf=null, data={}, ready={}, offs=[], shown='';
-let rubrics=[], photos=[], chals=[], orte=[], cid=null, cgrp='', stopsAll={}, rl=false, rid=null, assets=null, last='';
+let rubrics=[], photos=[], chals=[], orte=[], duelle=[], cid=null, cgrp='', stopsAll={}, rl=false, rid=null, assets=null, last='';
 let form=null, sugg=null, asking=null, who='', draft={}, lastAdd={};
 const trip=()=>trips.find(t=>t.id===tid);
 const col=n=>db.collection(`trips/${tid}/${n}`);
@@ -417,6 +430,12 @@ const CH=[
 const everyChal=()=>[...CH.map(c=>({...c,...chals.find(x=>x.id===c.id)})),...chals.filter(x=>!CH.some(c=>c.id===x.id)).sort((a,b)=>(a.at||0)-(b.at||0))];
 const chalsOn=()=>everyChal().filter(c=>!c.hidden);
 const chal=id=>id?everyChal().find(c=>c.id===id):null;
+/* Wer benutzt dieses Handy, und von wem ist ein Foto? */
+const leute=()=>{const M=new Map();for(const t of trips)for(const p of t.people||[]){const m=M.get(p.id)||{id:p.id,name:p.name,n:0};m.n++;M.set(p.id,m)}return[...M.values()].sort((a,b)=>b.n-a.n)};
+const ich=()=>{try{return localStorage.getItem('reiseplaner-ich')||''}catch(e){return''}};
+const vonName=id=>leute().find(p=>p.id===id)?.name||'';
+const jeVon=P=>{const L=leute().map(p=>[p,P.filter(x=>x.von===p.id).length]).filter(x=>x[1]);return L.length>1?L.map(([p,n])=>p.name+' '+n).join(', '):''};
+const vonB=p=>{const n=leute().length>1&&vonName(p.von);return n?`<i class="vb">${esc(n)}</i>`:''};
 const inChal=id=>photos.filter(p=>p.chal===id).sort((a,b)=>(a.at||0)-(b.at||0));
 /* Reiseorte: Stopps aller Reisen, einmal geladen, wenn ein Foto zugeordnet wird */
 const placesOf=id=>((id===tid&&data.stops)||stopsAll[id]||[]).filter(s=>s.status!=='idee'&&isDay(s.from)).sort((a,b)=>a.from.localeCompare(b.from)||a.to.localeCompare(b.to));
@@ -424,6 +443,7 @@ const loadPlaces=()=>Promise.all(trips.map(t=>new Promise(z=>{
   let off,end=false;const done=()=>{if(end)return;end=true;clearTimeout(w);setTimeout(()=>off?.());z()},w=setTimeout(done,4000);
   off=db.collection(`trips/${t.id}/stops`).onSnapshot(q=>{stopsAll[t.id]=docs(q);if(!q.metadata.fromCache)done()},done)})));
 const ortVal=p=>trips.some(t=>t.id===p.trip)?p.trip+(p.stop?'.'+p.stop:''):'';
+const einOrt=I=>{const S=new Set(I.map(i=>ortVal(photo(i)||{})));return S.size===1?[...S][0]:''};
 const ortDoc=(v,d={})=>{const[t='',s='']=String(v||'').split('.');return{trip:t,stop:s,ort:s?placesOf(t).find(x=>x.id===s)?.name||d.ort||'':''}};
 const wo=p=>[p.stop&&p.ort,trips.find(t=>t.id===p.trip)?.name].filter(Boolean).join(', ');
 function ortAt(d){
@@ -458,7 +478,7 @@ async function store(files,meta){
   if(!assets)throw Error('Fotos hochladen können nur Personen, die als Bearbeiter eingeladen sind.');
   const ids=[];let n=0;for(const f of files){
     toast(`Foto ${++n} von ${files.length} wird hochgeladen …`,null,60000);const{o,w,h}=await shrink(f),a=await assets.upload(o),id=uid();
-    try{await db.doc('photos/'+id).set({asset:a.id,w,h,caption:'',rubric:'',trip:'',pos:'50% 50%',at:Date.now()+n,...(typeof meta==='function'?await meta(f):meta)})}catch(e){assets.delete(a.id).catch(()=>{});throw e}
+    try{await db.doc('photos/'+id).set({asset:a.id,w,h,caption:'',rubric:'',trip:'',pos:'50% 50%',at:Date.now()+n,...(ich()?{von:ich()}:{}),...(typeof meta==='function'?await meta(f):meta)})}catch(e){assets.delete(a.id).catch(()=>{});throw e}
     ids.push(id)}
   return ids;
 }
@@ -551,6 +571,44 @@ function home(){
 }
 const put=h=>{if(h!==last){$('#app').innerHTML=h;last=h}};
 const CAM='<svg class="cam" viewBox="0 0 120 90" aria-hidden="true"><path d="M12 24h24l7-11h34l7 11h24v55H12z"/><circle cx="60" cy="50" r="20"/><path class="f" d="M60 33l5 17-5 17-5-17z"/><path d="M96 34h5"/></svg>';
+/* ---------- Foto-Duell: links meine Fotos, rechts die der anderen Person ---------- */
+const duellIn=e=>{const S=e.s?e.s.split('.'):null;return photos.filter(p=>chal(p.chal)&&(!e.c||p.chal===e.c)&&(!e.t||p.trip===e.t)&&(!S||S.includes(p.stop)))};
+function duellPaar(P){const L=leute(),n=id=>P.filter(p=>p.von===id).length,a=L.find(p=>p.id===ich())||L[0],b=L.filter(p=>p!==a).sort((x,y)=>n(y.id)-n(x.id))[0];return a&&b?[a,b]:null}
+const misch=L=>{const a=[...L];for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function duellRunden(P,[a,b]){const O=[];for(const c of new Set(P.map(p=>p.chal))){const x=misch(P.filter(p=>p.chal===c&&p.von===a.id)),y=misch(P.filter(p=>p.chal===c&&p.von===b.id));for(let i=0;i<Math.min(x.length,y.length);i++)O.push({c,a:x[i].id,b:y[i].id})}return O}
+const duellBilanz=(L,[a,b])=>{let x=0,y=0;for(const d of L){const p=d.p||{},m=p[a.id],n=p[b.id];if(m==null||n==null)continue;m>n?x++:n>m&&y++}return[x,y]};
+function duellBox(e,gross){
+  const P=duellIn(e),X=duellPaar(P);if(!X||!canWrite)return'';const n=duellRunden(P,X).length,D=duelle.filter(d=>!e.t||d.trip===e.t).sort((a,b)=>(b.at||0)-(a.at||0)),A=`data-a="duell" data-c="${e.c||''}" data-t="${e.t||''}" data-s="${e.s||''}" data-n="${esc(e.n||'')}"`;
+  if(!gross)return n?`<div class="dbox klein"><b>${esc(X[0].name)} gegen ${esc(X[1].name)}</b><button class="go" ${A}>Duell starten</button></div>`:'';
+  const[x,y]=duellBilanz(D,X);
+  return`<section class="dbox"><div><h2>Foto-Duell</h2><p>${n?`${esc(X[0].name)} gegen ${esc(X[1].name)}: ${pl(n,'Bildpaar wartet','Bildpaare warten')}.`:`Macht beide Fotos zur selben Challenge. Dann treten ${esc(X[0].name)} und ${esc(X[1].name)} hier gegeneinander an.`}</p>${D.length?`<p class="small mute">Gewonnene Duelle: ${esc(X[0].name)} ${x}, ${esc(X[1].name)} ${y}</p>`:''}</div>${n?`<button class="go" ${A}>Duell starten</button>`:''}${D.length?`<details><summary>Bisherige Duelle</summary>${D.slice(0,20).map(d=>`<div class="owe"><span>${esc(duTag(d.at))}, ${esc(d.titel||'Alle Challenges')}<br><b>${esc(X[0].name)} ${+d.p?.[X[0].id]||0} : ${+d.p?.[X[1].id]||0} ${esc(X[1].name)}</b></span><button class="bare w" data-a="dweg" data-id="${esc(d.id)}" aria-label="Duell vom ${esc(duTag(d.at))} löschen">Löschen</button></div>`).join('')}</details>`:''}</section>`}
+const duTag=t=>new Date(t||0).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+let du=null;
+function duellStart(e){
+  const P=duellIn(e),X=duellPaar(P);if(!X)return;const R=duellRunden(P,X);if(!R.length)return;
+  const titel=[e.c&&chal(e.c)?.name,e.n].filter(Boolean).join(', ')||'Alle Challenges';du={e,X,titel,alle:R,R:[],W:[],z:null};
+  const d=$('#duell');if(!d.open)d.showModal();duellZeig()}
+function duellZeig(){
+  const d=$('#duell');if(!du)return d.close();const{X,R,W,titel}=du,[a,b]=X,p=[0,1].map(i=>W.filter(w=>w===i).length),zu='<button class="bare" data-a="dzu">Beenden</button>';
+  if(!R.length){const n=du.alle.length;d.innerHTML=`<div class="dstart"><h2 id="duellt" tabindex="-1">${esc(a.name)} gegen ${esc(b.name)}</h2><p>${esc(titel)}</p><p>Tippt in jeder Runde gemeinsam auf das bessere Foto. Jede Runde bringt einen Punkt. Haltet das Handy bei Querformaten am besten quer.</p><div class="foot">${n>12?`<button class="go" data-a="dlos" data-n="10">10 Runden</button><button data-a="dlos" data-n="${n}">Alle ${n} Runden</button>`:`<button class="go" data-a="dlos" data-n="${n}">${pl(n,'Runde','Runden')} spielen</button>`}${zu}</div></div>`;return $('#duellt').focus()}
+  const i=W.length;
+  if(i<R.length){const r=R[i],F=[photo(r.a),photo(r.b)];if(F.some(x=>!x)){R.splice(i,1);return R.length?duellZeig():$('#duell').close()}
+    d.innerHTML=`<div class="dkopf"><button class="bare" data-a="dback"${i?'':' disabled'}>Zurück</button><p id="duellt" tabindex="-1">Runde ${i+1} von ${R.length}<br><b>${esc(chal(r.c)?.name||'')}</b></p>${zu}</div>
+    <div class="dstand"><span>${esc(a.name)}</span><b class="num">${p[0]} : ${p[1]}</b><span>${esc(b.name)}</span></div>
+    <div class="dfeld">${F.map((x,k)=>`<button data-a="dwahl" data-n="${k}" aria-label="Punkt für ${esc(X[k].name)}"><img src="${esc(src(x))}" alt="${esc(x.caption||'Foto von '+X[k].name)}"></button>`).join('')}</div>
+    <div class="dfuss">${[0,1].map(k=>`<button class="bare" data-a="dgross" data-n="${k}">Groß ansehen</button>`).join('')}<button data-a="dwahl" data-n="2">Unentschieden</button></div>`;return $('#duellt').focus({preventScroll:true})}
+  const s=p[0]===p[1]?null:X[p[0]>p[1]?0:1],J=[...new Set(R.map(r=>r.c))].map(c=>[c,[0,1].map(k=>R.filter((r,j)=>r.c===c&&W[j]===k).length)]);
+  const sieg=s?R.filter((r,j)=>W[j]===X.indexOf(s)).slice(0,6).map(r=>photo(s===a?r.a:r.b)).filter(Boolean):[];
+  d.innerHTML=`<div class="dende"><h2 id="duellt" tabindex="-1">${s?esc(s.name)+' gewinnt':'Unentschieden'}</h2><p class="dpunkte num"><span>${esc(a.name)}</span>${p[0]} : ${p[1]}<span>${esc(b.name)}</span></p>${sieg.length?`<div class="dsieg">${sieg.map(x=>img(x)).join('')}</div>`:''}${J.length>1?`<ul class="dliste">${J.map(([c,q])=>`<li><span>${esc(chal(c)?.name||'')}</span><b class="num">${q[0]} : ${q[1]}</b></li>`).join('')}</ul>`:''}<div class="foot"><button class="go" data-a="dneu">Revanche</button><button data-a="dzu">Fertig</button></div></div>`;$('#duellt').focus();
+}
+async function duellWahl(k){
+  if(!du||du.sperre)return;const u=du,B=$$('#duell .dfeld button');du.sperre=true;B[k]?.classList.add('gut');B[1-k]?.classList.add('aus');if(k===2)B.forEach(b=>b.classList.add('aus'));
+  if(k<2){const p=$('#duell .dstand b'),n=[0,1].map(i=>u.W.filter(w=>w===i).length+(i===k));p.textContent=n.join(' : ')}
+  await new Promise(z=>setTimeout(z,matchMedia('(prefers-reduced-motion:reduce)').matches?350:750));if(du!==u)return;u.sperre=false;u.W.push(k);
+  if(u.W.length===u.R.length){const p={};u.X.forEach((x,i)=>p[x.id]=u.W.filter(w=>w===i).length);run(()=>db.doc('duelle/'+uid()).set({at:Date.now(),titel:u.titel,trip:u.e.t||'',chal:u.e.c||'',p,runden:u.R.map((r,i)=>({c:r.c,a:r.a,b:r.b,s:u.X[u.W[i]]?.id||''}))}))}
+  duellZeig()}
+document.addEventListener('reiseplaner-stand',()=>{last='';soon()});
+document.addEventListener('reiseplaner-neu',e=>{if(!form&&!wahl&&!du)toast(e.detail===1?'Ein neues Foto ist da.':e.detail+' neue Fotos sind da.')});
 function chalPage(){
   const one=cid==='alle'?null:chal(cid),all=cid==='alle';
   const top=(back,l,edit,title)=>`<header class="band">${mini()}<div class="wrap"><div class="top"><button class="bare" data-a="${back}" style="margin-left:-10px">‹ ${l}</button><span class="sp"></span>${edit}</div><div class="title">${title}</div></div></header>`;
@@ -559,13 +617,13 @@ function chalPage(){
     const L=chalsOn().filter(c=>!c.ort||inChal(c.id).length),done=L.filter(c=>inChal(c.id).length>=c.goal).length,hid=everyChal().filter(c=>c.hidden).length,G=CG.filter(g=>L.some(c=>c.group===g));if(cgrp&&!G.includes(cgrp))cgrp='';
     const card=c=>{const P=inChal(c.id),n=P.length,l=P[n-1];return`<button class="ch${n>=c.goal?' ok':''}" data-a="chal" data-id="${c.id}"><span class="cp">${l?img(l):`<i>${c.goal}</i>`}</span><b>${esc(c.name)}</b><small>${n>=c.goal?`Geschafft, ${pl(n,'Foto','Fotos')}`:n?`${n} von ${c.goal}`:pl(c.goal,'Foto','Fotos')}</small></button>`};
     return put(top('home','Übersicht','',`<div><h1>Fotochallenges</h1><p>${done} von ${L.length} geschafft</p></div><button class="btn w" data-a="new" data-id="challenges">Eigene Challenge</button>`)+`
-  <main class="wrap"><div class="chips" role="group" aria-label="Themen">${['',...G].map(g=>`<button data-a="cgrp" data-id="${g}" aria-pressed="${g===cgrp}">${g||'Alle'}</button>`).join('')}</div>
+  <main class="wrap"><div class="chips" role="group" aria-label="Themen">${['',...G].map(g=>`<button data-a="cgrp" data-id="${g}" aria-pressed="${g===cgrp}">${g||'Alle'}</button>`).join('')}</div>${duellBox({},1)}
   ${G.filter(g=>!cgrp||g===cgrp).map(g=>`<section class="cg"><h2>${g}</h2><div class="chs">${L.filter(c=>c.group===g).map(card).join('')}</div></section>`).join('')}${hid&&canWrite?`<p class="small mute" style="margin-top:28px">${pl(hid,'Challenge ist','Challenges sind')} ausgeblendet. <button class="bare" data-a="unhide">Wieder anzeigen</button></p>`:''}</main>`);
   }
   const P=inChal(cid),n=P.length,free=P.filter(p=>!ortVal(p)).length;
-  put(top('chals','Fotochallenges',`<button class="bare w" data-a="edit" data-c="challenges" data-id="${cid}">Bearbeiten</button>`,`<div><h1>${esc(one.name)}</h1><p>${n>=one.goal?`Geschafft mit ${pl(n,'Foto','Fotos')}`:`${n} von ${pl(one.goal,'Foto','Fotos')}`}</p></div>`)+`
-  <main class="wrap">${one.hint?`<p class="chh">${esc(one.hint)}</p>`:''}<div class="foot up"><label class="btn go">Foto machen<input class="vh" type="file" accept="image/*" capture="environment" data-chal="cam"></label><label class="btn">Aus Fotos wählen<input class="vh" type="file" multiple ${FILES} data-chal="lib"></label>${free&&trips.length?`<button class="bare" data-a="wo">Ort für ${pl(free,'Foto','Fotos')} wählen</button>`:''}${WBTN}</div>
-  <div class="slots">${P.map((p,i)=>`<button data-a="edit" data-c="photos" data-id="${p.id}">${img(p)}<small>${esc(p.stop&&p.ort||wo(p)||'Ohne Ort')}</small></button>`).join('')}${Array.from({length:Math.max(0,one.goal-n)},(_,i)=>`<i class="slot">${n+i+1}</i>`).join('')}</div>
+  put(top('chals','Fotochallenges',`<button class="bare w" data-a="edit" data-c="challenges" data-id="${cid}">Bearbeiten</button>`,`<div><h1>${esc(one.name)}</h1><p>${n>=one.goal?`Geschafft mit ${pl(n,'Foto','Fotos')}`:`${n} von ${pl(one.goal,'Foto','Fotos')}`}${jeVon(P)?`<br>${esc(jeVon(P))}`:''}</p></div>`)+`
+  <main class="wrap">${one.hint?`<p class="chh">${esc(one.hint)}</p>`:''}<div class="foot up"><label class="btn go">Foto machen<input class="vh" type="file" accept="image/*" capture="environment" data-chal="cam"></label><label class="btn">Aus Fotos wählen<input class="vh" type="file" multiple ${FILES} data-chal="lib"></label>${free&&trips.length?`<button class="bare" data-a="wo">Ort für ${pl(free,'Foto','Fotos')} wählen</button>`:''}${WBTN}</div>${duellBox({c:cid})}
+  <div class="slots">${P.map((p,i)=>`<button data-a="edit" data-c="photos" data-id="${p.id}">${img(p)}${vonB(p)}<small>${esc(p.stop&&p.ort||wo(p)||'Ohne Ort')}</small></button>`).join('')}${Array.from({length:Math.max(0,one.goal-n)},(_,i)=>`<i class="slot">${n+i+1}</i>`).join('')}</div>
   <p class="small mute" style="margin-top:22px">Tippt auf ein Foto, um Ort und Bildtext zu ändern. Mit „Foto machen“ aufgenommene Bilder liegen nur hier und nicht in eurer Fotomediathek. Wollt ihr sie auch dort haben, fotografiert mit der Kamera-App und wählt das Bild danach aus.</p></main>`);
 }
 /* Sammelseiten der Startseite: aus Routen, Buchungen und Foodspots aller Reisen */
@@ -665,15 +723,15 @@ challenges(t){
   const hier=g?beiOrt(t,g):id=>inChal(id).filter(p=>p.trip===t.id),wo1=g?'in '+g.name:'auf dieser Reise';
   if(tch){const c=chal(tch),z=zur('tcz',g?g.name:'Alle Challenges');if(!c)return z+'<p class="mute">Diese Challenge gibt es nicht mehr.</p>';
     const P=hier(tch),n=P.length,all=inChal(tch).length;
-    return`${z}<div class="headrow"><h2 class="tch">${esc(c.name)}</h2>${c.fix?'':`<button class="bare w" data-a="edit" data-c="challenges" data-id="${tch}">Ändern</button>`}</div><p class="small mute" style="margin-bottom:12px">${n>=c.goal?`Geschafft ${esc(wo1)} mit ${pl(n,'Foto','Fotos')}`:`${n} von ${pl(c.goal,'Foto','Fotos')} ${esc(wo1)}`}</p>${c.hint?`<p class="chh">${esc(c.hint)}</p>`:''}${picBtns(t,`data-k="challenges" data-c="${tch}"${g?` data-s="${g.S.map(s=>s.id).join('.')}"`:''}`)}
-    <div class="slots">${P.map(p=>`<button data-a="edit" data-c="photos" data-id="${p.id}">${img(p)}${!g&&p.stop&&p.ort||p.caption?`<small>${esc(!g&&p.stop&&p.ort||p.caption)}</small>`:''}</button>`).join('')}${Array.from({length:Math.max(0,c.goal-n)},(_,i)=>`<i class="slot">${n+i+1}</i>`).join('')}</div>${all>n?`<p style="margin-top:20px"><button class="bare" data-a="chal" data-id="${tch}" style="margin-left:-10px">Alle ${all} Fotos dieser Challenge ansehen</button></p>`:''}`}
+    return`${z}<div class="headrow"><h2 class="tch">${esc(c.name)}</h2>${c.fix?'':`<button class="bare w" data-a="edit" data-c="challenges" data-id="${tch}">Ändern</button>`}</div><p class="small mute" style="margin-bottom:12px">${n>=c.goal?`Geschafft ${esc(wo1)} mit ${pl(n,'Foto','Fotos')}`:`${n} von ${pl(c.goal,'Foto','Fotos')} ${esc(wo1)}`}${jeVon(P)?`. ${esc(jeVon(P))}`:''}</p>${c.hint?`<p class="chh">${esc(c.hint)}</p>`:''}${picBtns(t,`data-k="challenges" data-c="${tch}"${g?` data-s="${g.S.map(s=>s.id).join('.')}"`:''}`)}${duellBox({c:tch,t:t.id,s:g?g.S.map(s=>s.id).join('.'):'',n:g?g.name:t.name})}
+    <div class="slots">${P.map(p=>`<button data-a="edit" data-c="photos" data-id="${p.id}">${img(p)}${vonB(p)}${!g&&p.stop&&p.ort||p.caption?`<small>${esc(!g&&p.stop&&p.ort||p.caption)}</small>`:''}</button>`).join('')}${Array.from({length:Math.max(0,c.goal-n)},(_,i)=>`<i class="slot">${n+i+1}</i>`).join('')}</div>${all>n?`<p style="margin-top:20px"><button class="bare" data-a="chal" data-id="${tch}" style="margin-left:-10px">Alle ${all} Fotos dieser Challenge ansehen</button></p>`:''}`}
   const L=chalsOn().filter(c=>g?fuerOrt(c,g.name):!c.ort||hier(c.id).length),nur=g?L.filter(c=>c.ort):[],on=L.filter(c=>!nur.includes(c)&&hier(c.id).length),done=L.filter(c=>hier(c.id).length>=c.goal).length;
   const card=c=>{const P=hier(c.id),n=P.length,l=P[n-1];return`<button class="ch${n>=c.goal?' ok':''}" data-a="tc" data-id="${c.id}"><span class="cp">${l?img(l):`<i>${c.goal}</i>`}</span><b>${esc(c.name)}</b><small>${n>=c.goal?`Geschafft, ${pl(n,'Foto','Fotos')}`:n?`${n} von ${c.goal}`:pl(c.goal,'Foto','Fotos')}</small></button>`};
   const grp=(n,C)=>C.length?`<section class="cg"><h2>${esc(n)}</h2><div class="chs">${C.map(card).join('')}</div></section>`:'';
   const listen=grp('Angefangen',on)+CG.map(k=>grp(k,L.filter(c=>c.group===k&&!on.includes(c)&&!nur.includes(c)))).join('');
-  if(g)return`${zur('tz','Alle Orte')}<div class="headrow"><div><h2 class="tch">${esc(g.name)}</h2><p class="small mute">${esc([LNAME(landVon(g.S[0])),wann(g.S)].filter((x,i)=>i||x!==g.name).join(', '))}</p></div><button class="w" data-a="new" data-id="challenges" data-ort="${esc(g.name)}">Eigene Challenge</button></div><p>${done} von ${L.length} geschafft</p>${grp('Nur für '+g.name,nur)}${listen}`;
+  if(g)return`${zur('tz','Alle Orte')}<div class="headrow"><div><h2 class="tch">${esc(g.name)}</h2><p class="small mute">${esc([LNAME(landVon(g.S[0])),wann(g.S)].filter((x,i)=>i||x!==g.name).join(', '))}</p></div><button class="w" data-a="new" data-id="challenges" data-ort="${esc(g.name)}">Eigene Challenge</button></div><p>${done} von ${L.length} geschafft</p>${duellBox({t:t.id,s:g.S.map(s=>s.id).join('.'),n:g.name})}${grp('Nur für '+g.name,nur)}${listen}`;
   return`${G.length?`<h2>Nach Ort</h2><p class="lead">Jeder Ort hat seine eigenen Challenges und einen eigenen Stand.</p>${landListe(G,g=>{const b=ortInfo(g.name)?.bild;return`<button class="lz" data-a="tort" data-id="${slug(g.name)}">${b?`<img src="${esc(src({asset:b}))}" alt="" loading="lazy">`:'<i></i>'}<span><b>${esc(g.name)}</b><small>${ortStand(t,g)||esc(wann(g.S))}</small></span></button>`},L=>pl(L.length,'Ort','Orte'))}`:'<p class="note">Tragt unter „Route“ Orte ein. Dann bekommt jeder Ort seine eigenen Challenges.</p>'}
-  <div class="headrow ganz"><div><h2>Ganze Reise</h2><p class="small mute">${done} von ${L.length} geschafft</p></div><button class="w" data-a="new" data-id="challenges">Eigene Challenge</button></div>${listen}`},
+  <div class="headrow ganz"><div><h2>Ganze Reise</h2><p class="small mute">${done} von ${L.length} geschafft</p></div><button class="w" data-a="new" data-id="challenges">Eigene Challenge</button></div>${duellBox({t:t.id,n:t.name},1)}${listen}`},
 plan(t){
   const ds=days(t),ev=events(),now=today(),by=d=>ev.filter(e=>e.day===d),loose=ev.filter(e=>!ds.includes(e.day));
   const row=e=>`<div class="row"><span class="time num">${esc(e.time||'')}</span><div class="main">${e.tag?`<span class="tag">${esc(e.tag)}</span>`:''}<b>${e.lead&&e.tag?esc(e.lead)+': ':''}${esc(e.title)}</b>${e.day&&!ds.includes(e.day)?`<p class="small mute">${esc(day(e.day))}, außerhalb der Reisedaten</p>`:''}${e.extra?`<p class="small">${esc(e.extra)}</p>`:''}${e.place?`<p class="small"><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.place+(t.dest?', '+t.dest:''))}">${esc(e.place)}</a></p>`:''}${e.note?`<p class="small mute">${esc(e.note)}</p>`:''}</div><button class="bare w" data-a="edit" data-c="${e.src}" data-id="${e.id}" aria-label="${esc(e.title)} ändern">Ändern</button></div>`;
@@ -911,7 +969,7 @@ function markiere(){
   document.body.classList.toggle('wahl',!!wahl);
   E.forEach(b=>{if(wahl)b.setAttribute('aria-pressed',wahl.has(b.dataset.id));else b.removeAttribute('aria-pressed')});
   const w=$('#wbar');w.hidden=!wahl;if(!wahl){w.innerHTML='';return}
-  const n=wahl.size,all=picAlle().every(b=>wahl.has(b.dataset.id)),aus=n?'':' disabled',h=`<div class="wrap"><p role="status"><b>${n?pl(n,'Foto','Fotos')+' ausgewählt':'Tippt auf Fotos'}</b></p><button class="bare" data-a="walle">${all?'Keine':'Alle'}</button><button class="bare" data-a="wahl">Fertig</button></div><div class="wrap"><button class="go" data-a="wweg"${aus}>Löschen</button><button data-a="wzug"${aus}>Verschieben</button><button data-a="wort"${aus}>Ort ändern</button></div>`;
+  const n=wahl.size,all=picAlle().every(b=>wahl.has(b.dataset.id)),aus=n?'':' disabled',h=`<div class="wrap"><p role="status"><b>${n?pl(n,'Foto','Fotos')+' ausgewählt':'Tippt auf Fotos'}</b></p><button class="bare" data-a="walle">${all?'Keine':'Alle'}</button><button class="bare" data-a="wahl">Fertig</button></div><div class="wrap"><button class="go" data-a="wweg"${aus}>Löschen</button><button data-a="wzug"${aus}>Verschieben</button><button data-a="wort"${aus}>Angaben</button></div>`;
   if(w._h!==h||!w.innerHTML){const f=document.activeElement?.closest?.('#wbar')&&document.activeElement.dataset.a;w.innerHTML=h;w._h=h;if(f)w.querySelector(`[data-a=${f}]`)?.focus()}
 }
 /* Bilddateien erst löschen, wenn „Rückgängig“ vorbei ist. Wird die App vorher geschlossen, holt der nächste Start es nach */
@@ -1024,16 +1082,17 @@ rubrics:{n:['Neue Rubrik','Rubrik bearbeiten'],t:d=>dach(d)?d.id?'Unterordner be
   const x={name,order,cover:r.cover.id,in:drin};await(d.id?ref.update(x):ref.set(x));form.d={...d,...x,id};
   if(r.cover.files.length){const ids=await store(r.cover.files,{rubric:id});await ref.update({cover:ids[0]})}
   if(!d.id)location.hash='rubrik-'+id;return'Gespeichert.'}},
-photos:{n:['Foto','Foto bearbeiten'],raw:d=>({img:d,caption:d.caption,rubric:rubrics.some(r=>r.id===d.rubric)?d.rubric:'',chal:chal(d.chal)?d.chal:'',ort:ortVal(d),pos:d.pos||'50% 50%',cov:cover({id:d.rubric,...rubrics.find(r=>r.id===d.rubric)})?.id===d.id,tcov:trips.some(t=>t.id===d.trip&&t.cover===d.id)}),
- f:(_,d)=>[{k:'img',t:'img'},{k:'caption',l:'Bildtext',p:'z. B. Frühstück in Chinatown',max:120},{k:'rubric',l:'Rubrik',t:'select',o:[['','Ohne Rubrik'],...baum()],h:1},{k:'chal',l:'Challenge',t:'select',o:[['','Keine'],...everyChal().filter(c=>c.id===d.chal||!c.hidden&&(!c.ort||gleich(c.ort,d.ort))).map(c=>[c.id,c.name])],h:1},{k:'ort',l:'Reise und Ort',t:'ort',d},{k:'cov',l:'Titelbild der Rubrik',t:'tick'},...(trips.length?[{k:'tcov',l:'Titelbild der Reise',t:'tick'}]:[]),{k:'pos',l:'Wichtiger Bildteil, wenn das Foto beschnitten wird',t:'select',o:POS}],
+photos:{n:['Foto','Foto bearbeiten'],raw:d=>({img:d,caption:d.caption,rubric:rubrics.some(r=>r.id===d.rubric)?d.rubric:'',chal:chal(d.chal)?d.chal:'',ort:ortVal(d),von:d.von||'',pos:d.pos||'50% 50%',cov:cover({id:d.rubric,...rubrics.find(r=>r.id===d.rubric)})?.id===d.id,tcov:trips.some(t=>t.id===d.trip&&t.cover===d.id)}),
+ f:(_,d)=>[{k:'img',t:'img'},{k:'caption',l:'Bildtext',p:'z. B. Frühstück in Chinatown',max:120},{k:'rubric',l:'Rubrik',t:'select',o:[['','Ohne Rubrik'],...baum()],h:1},{k:'chal',l:'Challenge',t:'select',o:[['','Keine'],...everyChal().filter(c=>c.id===d.chal||!c.hidden&&(!c.ort||gleich(c.ort,d.ort))).map(c=>[c.id,c.name])],h:1},{k:'ort',l:'Reise und Ort',t:'ort',d},...(leute().length>1?[{k:'von',l:'Von wem',t:'select',o:[['','Ohne Angabe'],...leute().map(p=>[p.id,p.name])]}]:[]),{k:'cov',l:'Titelbild der Rubrik',t:'tick'},...(trips.length?[{k:'tcov',l:'Titelbild der Reise',t:'tick'}]:[]),{k:'pos',l:'Wichtiger Bildteil, wenn das Foto beschnitten wird',t:'select',o:POS}],
  async save(r,d){
   const O=ortDoc(r.ort,d);r.trip=O.trip;if(r.tcov&&!r.trip)throw Error('Wählt zuerst aus, zu welcher Reise das Foto gehört.');
-  await db.doc('photos/'+d.id).update({caption:r.caption.trim(),rubric:r.rubric,chal:r.chal,...O,pos:r.pos});
+  await db.doc('photos/'+d.id).update({caption:r.caption.trim(),rubric:r.rubric,chal:r.chal,...O,...(r.von!=null?{von:r.von}:{}),pos:r.pos});
   const R=rubrics.find(x=>x.id===r.rubric);if(R&&r.cov&&R.cover!==d.id)await db.doc('rubrics/'+R.id).update({cover:d.id});
   if(R&&!r.cov&&R.cover===d.id)await db.doc('rubrics/'+R.id).update({cover:''});
   const T=trips.find(x=>x.id===r.trip);if(T&&r.tcov!==(T.cover===d.id))await db.doc('trips/'+T.id).update({cover:r.tcov?d.id:''});return'Gespeichert.'}},
-wo:{n:['Wo war das?'],raw:()=>({ort:''}),f:(_,d)=>[{t:'hint',l:d.wahl?`Der Ort gilt für ${pl(d.ids.length,'ausgewähltes Foto','ausgewählte Fotos')}.`:d.ids.length===1?'Zu diesem Foto passt kein Reisetag. Wählt den Ort selbst aus.':`Zu ${d.ids.length} Fotos passt kein Reisetag. Der gewählte Ort gilt für alle.`},{k:'ort',l:'Reise und Ort',t:'ort',d:{}}],
- async save(r,d){for(const id of d.ids)await db.doc('photos/'+id).update(ortDoc(r.ort,photo(id)));wahl=null;soon();return r.ort?'Ort gespeichert.':'Ohne Ort gespeichert.'}},
+wo:{n:['Wo war das?'],t:d=>d.wahl?'Angaben ändern':'',raw:d=>({ort:d.wahl?einOrt(d.ids):'',von:'='}),f:(_,d)=>[{t:'hint',l:d.wahl?`Gilt für ${pl(d.ids.length,'ausgewähltes Foto','ausgewählte Fotos')}. Was ihr nicht ändert, bleibt bei jedem Foto wie es ist.`:d.ids.length===1?'Zu diesem Foto passt kein Reisetag. Wählt den Ort selbst aus.':`Zu ${d.ids.length} Fotos passt kein Reisetag. Der gewählte Ort gilt für alle.`},{k:'ort',l:'Reise und Ort',t:'ort',d:d.wahl?photo(d.ids[0])||{}:{}},...(d.wahl&&leute().length>1?[{k:'von',l:'Von wem',t:'select',o:[['=','Nicht ändern'],...leute().map(p=>[p.id,p.name])]}]:[])],
+ async save(r,d){if(d.wahl){const O=r.ort!==einOrt(d.ids),V=r.von&&r.von!=='=';for(const id of d.ids)if(O||V)await db.doc('photos/'+id).update({...(O?ortDoc(r.ort,photo(id)):{}),...(V?{von:r.von}:{})});wahl=null;soon();return'Gespeichert.'}
+  for(const id of d.ids)await db.doc('photos/'+id).update(ortDoc(r.ort,photo(id)));wahl=null;soon();return r.ort?'Ort gespeichert.':'Ohne Ort gespeichert.'}},
 umzug:{n:['Fotos verschieben'],raw:()=>({ziel:rubrics.some(x=>x.id===rid)?rid:'',neu:''}),f:(_,d)=>[{t:'hint',l:`${pl(d.ids.length,'Foto','Fotos')} ausgewählt. Reise, Ort und Challenge bleiben gleich.`},{k:'ziel',l:'Ordner',t:'select',o:[['','Ohne Rubrik'],...baum()]},{k:'neu',l:'Neuer Unterordner darin (optional)',p:'z. B. Taipeh',max:40}],
  async save(r,d){let z=r.ziel;const n=r.neu.trim();if(n){const G=kids(z),da=G.find(x=>x.name.toLowerCase()===n.toLowerCase());if(da)z=da.id;else{const id=uid();await db.doc('rubrics/'+id).set({name:n,in:z,cover:'',order:Math.max(0,...G.map(x=>x.order||0))+1});z=id}}
   for(const id of d.ids)await db.doc('photos/'+id).update({rubric:z});wahl=null;soon();return`${pl(d.ids.length,'Foto','Fotos')} verschoben${n||rubrics.some(x=>x.id===z)?` nach „${n||rubrics.find(x=>x.id===z).name}“`:''}.`}},
@@ -1319,6 +1378,10 @@ const A={...RA,
  archive:()=>{location.hash='archiv-reisen'},
  rub:e=>{location.hash='rubrik-'+e.id},
  hin:e=>go(e.id,e.k),
+ duell:e=>duellStart({c:e.c,t:e.t,s:e.s,n:e.n}),dlos:e=>{du.R=misch(du.alle).slice(0,+e.n).sort((x,y)=>x.c<y.c?-1:x.c>y.c?1:0);du.W=[];duellZeig()},dwahl:e=>duellWahl(+e.n),dback:()=>{if(du&&!du.sperre&&du.W.length){du.W.pop();duellZeig()}},dneu:()=>duellStart(du.e),
+ dzu:(e,b)=>{if(du&&du.R.length&&du.W.length&&du.W.length<du.R.length&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich?';return}$('#duell').close()},
+ dgross:e=>{const r=du.R[du.W.length],p=photo(+e.n?r.b:r.a),d=document.createElement('dialog');d.className='dbild';d.innerHTML=`${img(p)}<button>Schließen</button>`;document.body.append(d);d.onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()},
+ dweg:async e=>{const d=duelle.find(x=>x.id===e.id),ref=db.doc('duelle/'+e.id);if(d&&await run(()=>ref.delete()))toast('Duell gelöscht.',()=>ref.set(strip(d)))},
  wahl:()=>{wahl=wahl?null:new Set();markiere();$(wahl?'#wbar [data-a=walle]':'#app .wbtn')?.focus({preventScroll:true})},
  walle:()=>{const I=picAlle().map(b=>b.dataset.id);wahl=I.every(i=>wahl.has(i))?new Set():new Set(I);markiere()},
  wzug:()=>openForm('umzug',{ids:[...wahl]}),wort:async()=>{const ids=[...wahl];await loadPlaces();openForm('wo',{ids,wahl:1})},
@@ -1373,6 +1436,7 @@ document.addEventListener('change',async ev=>{const i=ev.target;
   if(i.matches('[data-new]')){const b=i.closest('fieldset').querySelector('.new');b.querySelectorAll('img').forEach(x=>URL.revokeObjectURL(x.src));b.hidden=!i.files.length;b.replaceChildren(...[...i.files].map(f=>{const l=document.createElement('label'),m=new Image();m.src=URL.createObjectURL(f);m.alt=f.name;l.append(m);return l}));i.closest('fieldset').querySelectorAll('[type=radio]').forEach(x=>x.checked=false)}
   if(i.matches('[data-docs]')){const q=i.closest('fieldset').querySelector('.picked');q.hidden=!i.files.length;q.textContent='Wird beim Speichern angehängt: '+[...i.files].map(f=>f.name).join(', ')}
   if(i.type==='radio'){const n=i.closest('fieldset')?.querySelector('[data-new]');if(n?.files.length){n.value='';n.closest('fieldset').querySelector('.new').hidden=true}}});
+$('#duell').addEventListener('close',()=>{du=null;$('#duell').innerHTML='';soon()});
 $('#dlg').addEventListener('close',()=>{form=null;$('#dlg').innerHTML=''});
 document.addEventListener('input',e=>{if(e.target.type==='range'&&e.target.dataset.topf)reglerZeigen(trip(),+e.target.dataset.topf,reglerWert(trip(),e.target))});
 document.addEventListener('change',async e=>{const i=e.target,t=trip();if(!i.dataset?.topf||!t)return;const v=reglerWert(t,i);if(v===null||v<0){toast('Bitte einen gültigen Betrag eingeben, zum Beispiel 800.');i.value=plain(topf(t)[POTT[i.dataset.topf]]);return}
@@ -1396,7 +1460,7 @@ async function start(s){
   if(!db){clearTimeout(slow);loaded=true;canWrite=false;draw(true);$('main').innerHTML='';info('Der Speicher ist hier nicht verfügbar. Öffnet den Reiseplaner nicht im privaten Modus.');return}
   db.collection('trips').onSnapshot(q=>{trips=docs(q);if(!q.metadata.fromCache){loaded=true;if(!tid)fine()}else if(q.size)loaded=true;
     soon();if(rid&&trips.length&&!Object.keys(alles).length)ladeAlles()},e=>{fine();info(why(e))});
-  for(const[c,f]of[['rubrics',L=>rubrics=L],['photos',L=>photos=L],['challenges',L=>chals=L],['orte',L=>orte=L]])db.collection(c).onSnapshot(q=>{f(docs(q));seen[c]=seen[c]||!q.metadata.fromCache||q.size>0;rl=!!(seen.rubrics&&seen.photos);soon();umstellen();if(!leer&&assets&&seen.photos){leer=true;leeren(korb())}},e=>{info(why(e))});
+  for(const[c,f]of[['rubrics',L=>rubrics=L],['photos',L=>photos=L],['challenges',L=>chals=L],['orte',L=>orte=L],['duelle',L=>duelle=L]])db.collection(c).onSnapshot(q=>{f(docs(q));seen[c]=seen[c]||!q.metadata.fromCache||q.size>0;rl=!!(seen.rubrics&&seen.photos);soon();umstellen();if(!leer&&assets&&seen.photos){leer=true;leeren(korb())}},e=>{info(why(e))});
   watch();
   if(again){const iv=setInterval(()=>{if(again.c==='trip'&&!again.id||ROOT.includes(again.c)&&rl||trip()&&SUBS.every(x=>ready[x])){clearInterval(iv);const d=again.id?find(again.c,again.id):again.pre||{};if(d&&!form)openForm(again.c,d,again.raw,again.from)}},150);setTimeout(()=>clearInterval(iv),15000)}
 }
