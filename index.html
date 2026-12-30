@@ -7,13 +7,13 @@
 <meta name="theme-color" content="#ead9b4">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Reiseplaner"><meta name="mobile-web-app-capable" content="yes">
-<script src="lokal.js?v=2fe293a600"></script>
+<script src="lokal.js?v=de356d5fa5"></script>
 <style>
 :root{color-scheme:light;
 --band:#ead9b4;--bandink:#1d1712;--bg:#f6ecd5;--ink:#1d1712;--mute:#5e5038;
 --soft:#ecdfc0;--line:#cdba92;--act:#b5330f;--actink:#fff6e2;--red:#8a0f24;
 --tag:#f1c5a8;--tagink:#451405;--card:#fcf5e3;
---head:"IM Fell English","Palatino Linotype",Palatino,Georgia,serif;--num:"Alegreya Sans","Gill Sans","Segoe UI",sans-serif;
+--head:"IM Fell English","Palatino Linotype",Palatino,Charm,Georgia,serif;--num:"Alegreya Sans",Sarabun,"Gill Sans","Segoe UI",sans-serif;
 --claude-color:var(--bandink)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -278,6 +278,9 @@ html{scroll-padding-top:116px}.day{scroll-margin-top:104px}.stadt{scroll-margin-
 @font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(alegreya-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(alegreya-700-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0}
 @font-face{font-family:"IM Fell English";font-weight:400;font-display:swap;src:url(fell-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Sarabun";font-weight:400;font-display:swap;src:url(sarabun-400.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Sarabun";font-weight:700;font-display:swap;src:url(sarabun-700.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Charm";font-weight:400 700;font-display:swap;src:url(charm-400.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
 /* Claude-Vorschläge gibt es nur auf claude.ai */
 #qask,[data-a=seek],.ask:has([data-a=seek]),[data-a=rnew],.ask:has([data-a=rnew])>:not(.foot),.ask:has([data-a=rnew]) .small{display:none!important}.ask:has([data-a=rnew]){background:none;border:0;padding:0}
 .ltafel{margin-top:48px;padding-top:8px;border-top:2px solid var(--ink)}.ltafel h2{margin:28px 0 8px}.ltafel p{max-width:62ch;margin:0 0 14px}.ldlg p{margin:12px 0}.ldlg .foot{margin-top:18px}.ls p{margin:0}
@@ -308,7 +311,7 @@ const today=()=>iso(new Date());
 const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
 const diff=(a,b)=>Math.round((D(b)-D(a))/864e5);
 const isDay=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
-const df=o=>new Intl.DateTimeFormat('de-DE',o);
+const LOC=window.Lokal?.loc||'de-DE',df=o=>new Intl.DateTimeFormat(LOC,o);
 const fDay=df({weekday:'short',day:'numeric',month:'short'}), fLong=df({day:'numeric',month:'long',year:'numeric'}), fWd=df({weekday:'long'}), fWs=df({weekday:'short'}), fMon=df({month:'long'});
 const day=s=>isDay(s)?fDay.format(D(s)):'';
 const range=t=>isDay(t.start)&&isDay(t.end)?fLong.formatRange(D(t.start),D(t.end)):t.jahr?t.jahr+', Datum offen':'Termin offen';
@@ -582,7 +585,7 @@ function duellBox(e,gross){
   if(!gross)return n?`<div class="dbox klein"><b>${esc(X[0].name)} gegen ${esc(X[1].name)}</b><button class="go" ${A}>Duell starten</button></div>`:'';
   const[x,y]=duellBilanz(D,X);
   return`<section class="dbox"><div><h2>Foto-Duell</h2><p>${n?`${esc(X[0].name)} gegen ${esc(X[1].name)}: ${pl(n,'Bildpaar wartet','Bildpaare warten')}.`:`Macht beide Fotos zur selben Challenge. Dann treten ${esc(X[0].name)} und ${esc(X[1].name)} hier gegeneinander an.`}</p>${D.length?`<p class="small mute">Gewonnene Duelle: ${esc(X[0].name)} ${x}, ${esc(X[1].name)} ${y}</p>`:''}</div>${n?`<button class="go" ${A}>Duell starten</button>`:''}${D.length?`<details><summary>Bisherige Duelle</summary>${D.slice(0,20).map(d=>`<div class="owe"><span>${esc(duTag(d.at))}, ${esc(d.titel||'Alle Challenges')}<br><b>${esc(X[0].name)} ${+d.p?.[X[0].id]||0} : ${+d.p?.[X[1].id]||0} ${esc(X[1].name)}</b></span><button class="bare w" data-a="dweg" data-id="${esc(d.id)}" aria-label="Duell vom ${esc(duTag(d.at))} löschen">Löschen</button></div>`).join('')}</details>`:''}</section>`}
-const duTag=t=>new Date(t||0).toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'});
+const duTag=t=>new Date(t||0).toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'});
 let du=null;
 function duellStart(e){
   const P=duellIn(e),X=duellPaar(P);if(!X)return;const R=duellRunden(P,X);if(!R.length)return;
@@ -671,7 +674,7 @@ function landVon(p){
   if(!STAAT){const A=[];for(let i=35;i<127;i++){const c=String.fromCharCode(i);if(!'\\<>&`$:|"\''.includes(c))A.push(c)}const N=A.length,I=Object.fromEntries(A.map((c,i)=>[c,i])),M=N*N-1;
     STAAT=GEO.staat.split('|').flatMap(x=>{const c=x.slice(0,2),v=x.slice(3),L=[];for(let i=0;i<v.length;i+=4){const f=j=>(I[v[j]]*N+I[v[j+1]])/M;L.push([c,...xyz(f(i)*180-90,f(i+2)*360-180)])}return L})}
   const[x,y,z]=xyz(p.lat,p.lon);let b=-2,c='';for(const q of STAAT){const d=x*q[1]+y*q[2]+z*q[3];if(d>b){b=d;c=q[0]}}return landMerk[k]=c}
-const LNAME=(()=>{let d;try{d=new Intl.DisplayNames('de',{type:'region'})}catch{}return c=>({HK:'Hongkong',MO:'Macau'})[c]||(c?d?.of(c)||c:'Weitere Orte')})();
+const LNAME=(()=>{let d;try{d=new Intl.DisplayNames(LOC.slice(0,2),{type:'region'})}catch{}return c=>({HK:'Hongkong',MO:'Macau'})[c]||(c?d?.of(c)||c:'Weitere Orte')})();
 const slug=n=>String(n).toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[^a-z0-9]/g,'');
 const lander=G=>{const M=new Map();for(const g of G){const k=landVon(g.S[0]);M.has(k)?M.get(k).push(g):M.set(k,[g])}return[...M]};
 /* Erst das Land antippen, dann den Ort */
