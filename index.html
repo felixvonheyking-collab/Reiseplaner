@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#ead9b4">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Reiseplaner"><meta name="mobile-web-app-capable" content="yes">
-<script src="lokal.js?v=de356d5fa5"></script>
+<script src="lokal.js?v=b21a728b47"></script>
 <style>
 :root{color-scheme:light;
 --band:#ead9b4;--bandink:#1d1712;--bg:#f6ecd5;--ink:#1d1712;--mute:#5e5038;
@@ -281,6 +281,14 @@ html{scroll-padding-top:116px}.day{scroll-margin-top:104px}.stadt{scroll-margin-
 @font-face{font-family:"Sarabun";font-weight:400;font-display:swap;src:url(sarabun-400.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
 @font-face{font-family:"Sarabun";font-weight:700;font-display:swap;src:url(sarabun-700.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
 @font-face{font-family:"Charm";font-weight:400 700;font-display:swap;src:url(charm-400.woff2) format("woff2");unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+/* Reisesong */
+.rsong{display:flex;gap:12px;align-items:center;margin-top:12px;min-height:48px}.rsong .rt{min-width:0}.rsong b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.rsong a:not(.rund){display:inline-flex;align-items:center;min-height:30px;color:inherit;font-size:15px}.title .rsong p{margin:0}.rsong>button.bare{flex:none}.rsong.neu{margin-left:-10px;margin-top:4px;min-height:44px}
+.rund{display:grid;place-items:center;width:48px;height:48px;min-height:0;padding:0;border:2px solid var(--act);border-radius:50%;background:var(--act);color:var(--actink);flex:none}.rund:hover{border-color:var(--ink)}.rund svg{width:22px;height:22px;fill:currentColor}.rund .li{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rund .pa,.spielt .rund .pl{display:none}.spielt .rund .pa{display:block}
+#spieler{position:fixed;inset:auto 0 0;z-index:18;background:var(--card);border-top:3px solid var(--ink);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}#spieler[hidden],.wahl #spieler{display:none}
+#spieler .wrap{display:flex;gap:12px;align-items:center}#spieler .st{flex:1}#spieler .st>div{display:flex;gap:12px;justify-content:space-between}#spieler b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#spieler .num{flex:none;font-size:14px;line-height:24px}
+#spieler input{display:block;min-height:0;height:24px;padding:0;border:0;background:none;accent-color:var(--act)}#spieler .kn{width:44px;padding:0;border:0;background:none;display:grid;place-items:center}#spieler .kn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.musik:not(.wahl) #heim{bottom:calc(92px + env(safe-area-inset-bottom))}.musik:not(.wahl) #toast{bottom:calc(92px + env(safe-area-inset-bottom))}.musik .lneu{bottom:calc(88px + env(safe-area-inset-bottom))}.musik.weg .lneu{bottom:calc(164px + env(safe-area-inset-bottom))}.musik main{padding-bottom:190px}@media print{#spieler{display:none}}
 /* Claude-Vorschläge gibt es nur auf claude.ai */
 #qask,[data-a=seek],.ask:has([data-a=seek]),[data-a=rnew],.ask:has([data-a=rnew])>:not(.foot),.ask:has([data-a=rnew]) .small{display:none!important}.ask:has([data-a=rnew]){background:none;border:0;padding:0}
 .ltafel{margin-top:48px;padding-top:8px;border-top:2px solid var(--ink)}.ltafel h2{margin:28px 0 8px}.ltafel p{max-width:62ch;margin:0 0 14px}.ldlg p{margin:12px 0}.ldlg .foot{margin-top:18px}.ls p{margin:0}
@@ -297,6 +305,7 @@ html{scroll-padding-top:116px}.day{scroll-margin-top:104px}.stadt{scroll-margin-
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
 <dialog id="duell" aria-labelledby="duellt"></dialog>
 <div id="wbar" role="toolbar" aria-label="Ausgewählte Fotos" hidden></div>
+<div id="spieler" role="region" aria-label="Musik" hidden><div class="wrap"><button class="rund" data-a="sonan"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><div class="st"><div><b data-roh></b><span class="num"></span></div><input type="range" min="0" max="1" step="1" value="0" aria-label="Stelle im Song"></div><button class="kn" data-a="sonzu" aria-label="Musik beenden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
 <button id="heim" data-a="home" aria-label="Zur Startseite" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg></button>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -649,7 +658,7 @@ function rubricPage(){
 function frame(t){
   last='';const cp=photo(t.cover);
   $('#app').innerHTML=`<header class="band${cp?' withpic':''}">${cp?img(cp):mini()}<div class="wrap"><div class="top"><button class="bare" data-a="${old(t)?'archive':'home'}" style="margin-left:-10px">‹ ${old(t)?'Vergangene Reisen':'Übersicht'}</button><span class="sp"></span><button class="bare w" data-a="edit" data-c="trip" data-id="${t.id}">Bearbeiten</button></div>
-  <div class="title"><div><h1>${esc(t.name)}</h1><p>${esc([t.dest||'Ziel noch offen',range(t),(t.people||[]).map(p=>p.name).join(', ')].filter(Boolean).join(' · '))}</p>${docLinks(t)}</div><div class="count">${esc(countdown(t))}</div></div></div></header>
+  <div class="title"><div><h1>${esc(t.name)}</h1><p>${esc([t.dest||'Ziel noch offen',range(t),(t.people||[]).map(p=>p.name).join(', ')].filter(Boolean).join(' · '))}</p>${docLinks(t)}${songZeile(t)}</div><div class="count">${esc(countdown(t))}</div></div></div></header>
   <nav aria-label="Bereiche"><div class="wrap">${TABS.map(([k,n])=>`<button data-a="tab" data-id="${k}"${BILD.includes(k)?' class="b2"':''}${k===tab?' aria-current="page"':''}${k==='verkehr'?' aria-label="Verkehrsmittel"':''}>${k==='verkehr'?'Verkehr<span class="lg">smittel</span>':n}</button>`).join('')}</div></nav>
   <main class="${tab==='route'?'rt':'wrap'}"><div id="shell">${SHELL[tab]?.(t)||''}</div><div id="live"${tab==='route'?' class="wrap"':''}></div></main>`;
 }
@@ -985,7 +994,7 @@ async function wegMit(ids){
   korb([...korb(),...A1]);const z=setTimeout(()=>leeren(A1),11000);if(ok)wahl=null;soon();
   if(ok)toast(`${pl(alt.length,'Foto','Fotos')} gelöscht.`,async()=>{clearTimeout(z);for(const p of alt)await db.doc('photos/'+p.id).set(strip(p));korb(korb().filter(a=>!A1.includes(a)))},10000);
 }
-function draw(full){zeichne(full);markiere()}
+function draw(full){zeichne(full);markiere();zeigTon()}
 function zeichne(full){
   document.body.classList.toggle('ro',!canWrite);document.body.classList.toggle('nu',!assets);
   const weg=!!(rid||cid||arch||tid);document.body.classList.toggle('weg',weg);$('#heim').hidden=!weg;
@@ -1113,6 +1122,7 @@ function field(f,v,t){
   if(f.t==='tick')return`<label class="tick"><input type="checkbox" id="${id}"${v?' checked':''}>${f.l}</label>`;
   if(f.t==='img')return`<img class="shot" src="${esc(src(v))}" alt="${esc(v.caption||'Foto')}">`;
   if(f.t==='pick')return`<fieldset id="${id}"><legend>${f.l}</legend>${f.o.length?`<div class="pick">${f.req?'':`<label><input class="vh" type="radio" name="${id}" value=""${v.id?'':' checked'}>Keins</label>`}${f.o.map(p=>`<label><input class="vh" type="radio" name="${id}" value="${esc(p.id)}"${p.id===v.id?' checked':''}>${img(p)}</label>`).join('')}</div>`:''}<div class="pick new" hidden></div><label class="btn up">${f.multi?'Fotos auswählen':'Eigenes Foto auswählen'}<input class="vh" type="file" data-new ${f.multi?'multiple':''} ${FILES}></label></fieldset>`;
+  if(f.t==='ton')return`<fieldset id="${id}"><legend>${f.l}</legend><p class="small mute">${v?'Der Song ist schon da. Eine neue Datei ersetzt ihn.':'Ladet euren Song bei Suno als MP3 herunter und wählt die Datei hier aus. Dann spielt er auch ohne Internet.'}</p><p class="small picked" data-roh hidden></p><label class="btn up">${v?'Andere Datei wählen':'MP3 auswählen'}<input class="vh" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav" data-ton></label></fieldset>`;
   if(f.t==='docs')return`<fieldset id="${id}"${v.keep.length?'':' class="up"'}><legend>${f.l}</legend>${v.keep.map(x=>`<label class="tick"><input type="checkbox" value="${esc(x.asset)}" data-n="${esc(x.name)}" checked${assets?'':' disabled'}>${esc(x.name||'Dokument')}</label>`).join('')}${v.keep.length?'<p class="small mute up">Häkchen entfernen, um ein Dokument beim Speichern zu löschen.</p>':''}<p class="small picked" hidden></p><label class="btn up">PDF oder Bild anhängen<input class="vh" type="file" data-docs multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label></fieldset>`;
   if(f.t==='ink')return`<fieldset id="${id}"><legend>${f.l}</legend><div class="inks">${TINTEN.map(([c,n])=>`<label style="--c:${c}"><input class="vh" type="radio" name="${id}" value="${c}"${c===v?' checked':''}><i></i>${n}</label>`).join('')}</div></fieldset>`;
   if(f.t==='people')return`<fieldset id="${id}"><legend>${f.l}</legend>${v.map(prow).join('')}<button type="button" class="bare" data-a="p-add">+ Person</button></fieldset>`;
@@ -1136,7 +1146,7 @@ function openForm(c,d={},raw,from){
 }
 function read(){
   const r={};for(const f of form.fs){const e=f.k&&f.t!=='img'&&$('#f-'+f.k);if(!e)continue;
-    r[f.k]=f.t==='ink'?e.querySelector(':checked')?.value||TINTEN[0][0]:f.t==='docs'?{keep:[...e.querySelectorAll('[type=checkbox]:checked')].map(i=>({asset:i.value,name:i.dataset.n})),files:[...e.querySelector('[data-docs]').files]}:f.t==='tick'?e.checked:f.t==='pick'?{id:e.querySelector(':checked')?.value||'',files:[...e.querySelector('[data-new]').files]}:f.t==='people'?[...e.querySelectorAll('[data-p]')].map(i=>({id:i.dataset.p,name:i.value})):f.t==='split'?[...e.querySelectorAll(':checked')].map(i=>i.value):f.t==='money'?{s:e.value,c:$('#f-'+f.k+'-c')?.value||form.t.cur||'EUR'}:e.value}
+    r[f.k]=f.t==='ink'?e.querySelector(':checked')?.value||TINTEN[0][0]:f.t==='ton'?e.querySelector('[data-ton]').files[0]||null:f.t==='docs'?{keep:[...e.querySelectorAll('[type=checkbox]:checked')].map(i=>({asset:i.value,name:i.dataset.n})),files:[...e.querySelector('[data-docs]').files]}:f.t==='tick'?e.checked:f.t==='pick'?{id:e.querySelector(':checked')?.value||'',files:[...e.querySelector('[data-new]').files]}:f.t==='people'?[...e.querySelectorAll('[data-p]')].map(i=>({id:i.dataset.p,name:i.value})):f.t==='split'?[...e.querySelectorAll(':checked')].map(i=>i.value):f.t==='money'?{s:e.value,c:$('#f-'+f.k+'-c')?.value||form.t.cur||'EUR'}:e.value}
   return r;
 }
 async function submit(){
@@ -1372,6 +1382,64 @@ document.addEventListener('input',e=>{if(e.target.id==='r-wish')draft.rwish=e.ta
 
 document.addEventListener('input',e=>{if(e.target.id==='s-wish')draft.taste=e.target.value;if(e.target.id==='s-for')draft.sfor=e.target.value});
 
+/* ---------- Reisesong ----------
+ * Jede Reise hat höchstens einen eigenen Song. Er steht als Feld „song“ an der Reise, nicht als eigene Sammlung: So gleicht
+ * ihn die App wie jede andere Angabe ab, und ein Gerät mit einer älteren Fassung kann ihn nicht versehentlich löschen. */
+const TON={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav'},TONMAX=20;
+const songOf=t=>t?.song&&t.song.name&&(t.song.asset||web(t.song.link))?t.song:null;
+const zeit=s=>Number.isFinite(s)&&s>0?`${Math.floor(Math.round(s)/60)}:${String(Math.round(s)%60).padStart(2,'0')}`:'0:00';
+const beiWem=u=>{const h=host(u);return/(^|\.)suno\.(com|ai)$/i.test(h)?'Suno':h};
+const songName=n=>n.replace(/\.\w+$/,'').replace(/_+/g,' ').trim().slice(0,120);
+function songZeile(t){
+  const s=songOf(t),l=web(s?.link);if(!s)return'<p class="rsong neu w"><button class="bare" data-a="lied">+ Song zur Reise</button></p>';
+  return`<div class="rsong">${s.asset?`<button class="rund" data-a="song"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>`:`<a class="rund" href="${esc(l)}" target="_blank" rel="noopener" aria-label="Song bei ${esc(beiWem(l))} öffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="li" d="M8 16 17 7M9 7h8v8"/></svg></a>`}<div class="rt"><b data-roh>${esc(s.name)}</b>${l?`<a href="${esc(l)}" target="_blank" rel="noopener">Bei ${esc(beiWem(l))} öffnen</a>`:''}</div><button class="bare w" data-a="lied" aria-label="Song ändern">Ändern</button></div>`;
+}
+/* Länge lesen und zugleich prüfen, ob das Gerät die Datei abspielen kann */
+const laenge=(b,n)=>new Promise((ok,no)=>{const a=new Audio(),u=URL.createObjectURL(b),z=(f,x)=>{clearTimeout(w);a.onerror=a.onloadedmetadata=null;a.removeAttribute('src');a.load();URL.revokeObjectURL(u);f(x)},w=setTimeout(()=>z(ok,0),5000);a.preload='metadata';a.onloadedmetadata=()=>z(ok,Number.isFinite(a.duration)?Math.round(a.duration):0);a.onerror=()=>z(no,Error(`„${n}“ lässt sich auf diesem Gerät nicht abspielen. Nehmt am besten eine MP3-Datei.`));a.src=u});
+async function songLesen(f){
+  const x=(f.name.match(/\.(\w+)$/)?.[1]||'').toLowerCase(),art=TON[x]||(/^audio\//.test(f.type)?f.type:'');if(!art)throw Error(`„${f.name}“ ist keine Musikdatei. Nehmt am besten eine MP3-Datei.`);
+  if(f.size>TONMAX*1048576)throw Error(`„${f.name}“ ist größer als ${TONMAX} MB. Ladet den Song als MP3 herunter, das ist viel kleiner.`);
+  const b=new Blob([f],{type:art});return{b,dur:await laenge(b,f.name)};
+}
+F.lied={n:['Song zur Reise','Song ändern'],raw:d=>({name:d.name,ton:d.asset?'da':'',link:d.link}),
+ f:(_,d)=>[{k:'ton',l:'Musikdatei',t:'ton'},{k:'name',l:'Titel',p:'z. B. Sommer am Meer',max:120},{k:'link',l:'Link zum Song (optional)',p:'https://suno.com/song/…',m:'url',max:500}],
+ async save(r,d){
+  const t=tid,name=need(r.name,'Tragt den Titel ein.'),link=r.link.trim();if(link&&!web(link))throw Error('Der Link muss mit https:// beginnen.');if(!r.ton&&!d.asset&&!link)throw Error('Wählt eine MP3-Datei aus oder fügt den Link zum Song ein.');
+  let s={name,link,asset:d.asset||'',dur:d.dur||0},neu='';if(r.ton){const{b,dur}=await songLesen(r.ton);neu=(await assets.upload(b)).id;s={...s,asset:neu,dur}}
+  try{await db.doc('trips/'+t).update({song:s})}catch(e){if(neu)assets.delete(neu).catch(()=>{});throw e}
+  if(neu&&d.asset){if(sp?.i===d.asset)tonAus();assets.delete(d.asset).catch(()=>{})}return'Song gespeichert.'}};
+async function songWeg(t){
+  const s=trips.find(x=>x.id===t)?.song;if(!s||!await run(()=>db.doc('trips/'+t).update({song:null})))return;
+  if(sp?.t===t)tonAus();const A1=s.asset?[s.asset]:[];korb([...korb(),...A1]);const z=setTimeout(()=>leeren(A1),11000);
+  toast('Song gelöscht.',async()=>{clearTimeout(z);korb(korb().filter(a=>!A1.includes(a)));await db.doc('trips/'+t).update({song:s})},10000);
+}
+/* Ein einziges Abspielgerät für die ganze App: Die Musik läuft weiter, wenn man den Bereich wechselt */
+const ton=new Audio(),STILL='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';let sp=null,tonUrl='';
+async function spiele(t){
+  const s=songOf(trips.find(x=>x.id===t));if(!s?.asset)return;tonAus();const ich=sp={t,i:s.asset,da:false};
+  // Safari erlaubt Ton nur direkt beim Antippen. Ein Stück Stille hält die Erlaubnis, bis die Datei gelesen ist
+  ton.src=STILL;ton.play().catch(()=>{});zeigTon();
+  const b=await Lokal.datei(s.asset).catch(()=>null);if(sp!==ich)return;
+  if(!b){tonAus();return toast('Dieser Song ist noch nicht auf diesem Gerät. Gleicht zuerst ab und versucht es noch einmal.')}
+  ton.src=tonUrl=URL.createObjectURL(b);ich.da=true;ton.play().catch(()=>zeigTon());zeigTon();
+  if('mediaSession'in navigator&&'MediaMetadata'in self)navigator.mediaSession.metadata=new MediaMetadata({title:s.name,artist:trips.find(x=>x.id===t)?.name||'Reiseplaner',artwork:[{src:new URL('icon-512.png',document.baseURI).href,sizes:'512x512',type:'image/png'}]});
+}
+function tonAus(){if(!sp)return;sp=null;ton.pause();ton.removeAttribute('src');ton.load();if(tonUrl)URL.revokeObjectURL(tonUrl);tonUrl='';if('mediaSession'in navigator)navigator.mediaSession.metadata=null;zeigTon()}
+const tonUm=()=>{if(!sp?.da)return;ton.paused?ton.play().catch(()=>{}):ton.pause()};
+function zeigTon(){
+  const t=sp&&trips.find(x=>x.id===sp.t),x=songOf(t),s=x?.asset===sp?.i?x:null,b=$('#spieler'),an=!!s&&(!sp.da||!ton.paused);if(sp&&!s)return tonAus();
+  b.hidden=!s;document.body.classList.toggle('musik',!!s);b.classList.toggle('spielt',an);
+  const z=$('.rsong'),k=z?.querySelector('button.rund'),hier=an&&sp.t===tid;if(k){z.classList.toggle('spielt',hier);const l=hier?'Song anhalten':'Song abspielen';if(k.dataset.l!==l){k.dataset.l=l;k.setAttribute('aria-label',l)}}
+  if(!s)return;const r=b.querySelector('input'),d=ton.duration,da=sp.da&&Number.isFinite(d)&&d>0?d:s.dur||0,p=sp.da?ton.currentTime:0;
+  b.querySelector('b').textContent=s.name;b.querySelector('.num').textContent=`${zeit(p)} / ${zeit(da)}`;r.max=Math.max(1,Math.round(da));if(!r.matches(':active'))r.value=Math.round(p);r.setAttribute('aria-valuetext',`${zeit(p)} / ${zeit(da)}`);
+  const l=an?'Song anhalten':'Song abspielen',q=b.querySelector('.rund');if(q.dataset.l!==l){q.dataset.l=l;q.setAttribute('aria-label',l)}
+}
+for(const e of['play','pause','timeupdate','durationchange'])ton.addEventListener(e,()=>{if(sp?.da)zeigTon()});
+ton.addEventListener('ended',()=>{if(sp?.da){ton.currentTime=0;zeigTon()}});
+ton.addEventListener('error',()=>{if(!sp?.da)return;tonAus();toast('Dieser Song lässt sich auf diesem Gerät nicht abspielen.')});
+$('#spieler input').addEventListener('input',e=>{if(sp?.da)ton.currentTime=+e.target.value});
+if('mediaSession'in navigator)for(const[k,f]of[['play',()=>ton.play().catch(()=>{})],['pause',()=>ton.pause()],['seekto',e=>{ton.currentTime=e.seekTime}]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}
+
 /* ---------- Bedienung ---------- */
 const find=(c,id)=>c==='trip'?trip():c==='rubrics'?rubrics.find(x=>x.id===id):c==='photos'?photo(id):c==='challenges'?chal(id):(data[c]||[]).find(x=>x.id===id);
 const A={...RA,
@@ -1400,7 +1468,7 @@ const A={...RA,
  chals:()=>{location.hash='fotochallenges'},chal:e=>{location.hash='challenge-'+e.id},cgrp:e=>{cgrp=e.id;draw()},
  wo:async()=>{await loadPlaces();openForm('wo',{ids:inChal(cid).filter(p=>!ortVal(p)).map(p=>p.id)})},
  unhide:()=>run(async()=>{for(const c of chals.filter(c=>c.hidden))await db.doc('challenges/'+c.id).update({hidden:false})}),
- async fdel(e,b){const{c,d}=form;if(c==='trip')return ask();
+ async fdel(e,b){const{c,d}=form;if(c==='trip')return ask();if(c==='lied'){$('#dlg').close();return songWeg(tid)}
   if(c==='photos'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich für alle löschen?';return}b.disabled=true;if(await run(()=>db.doc('photos/'+d.id).delete())){$('#dlg').close();assets?.delete(d.asset).catch(()=>{});toast('Foto gelöscht.')}else b.disabled=false;return}
   if(c==='challenges'){const o=chals.find(x=>x.id===d.id),ref=db.doc('challenges/'+d.id),{id,fix,...x}=d;if(await run(()=>d.fix?ref.set({...x,hidden:true}):ref.delete())){$('#dlg').close();location.hash=tid?chHash(tort):'fotochallenges';toast(d.fix?'Challenge ausgeblendet.':inChal(d.id).length?'Challenge gelöscht. Ihre Fotos bleiben erhalten.':'Challenge gelöscht.',()=>o?ref.set(strip(o)):ref.delete())}return}
   if(c==='rubrics'){const r=rubrics.find(x=>x.id===d.id)||d,o=strip(r),ref=db.doc('rubrics/'+d.id),P=dach(r),U=kids(d.id).map(x=>x.id),B=inRub(d.id).map(x=>x.id),setz=async z=>{for(const x of B)await db.doc('photos/'+x).update({rubric:z});for(const x of U)await db.doc('rubrics/'+x).update({in:z})};
@@ -1408,7 +1476,7 @@ const A={...RA,
   const L=docsOf(d);if(L.length){if(!assets){$('#ferr').textContent=NODEL;return}if(!b.dataset.sure){b.dataset.sure=1;b.textContent=`Wirklich samt ${L.length===1?'Dokument':L.length+' Dokumenten'} löschen?`;return}
    b.disabled=true;if(await run(()=>col(c).doc(d.id).delete())){$('#dlg').close();dropDocs(L);toast('Gelöscht.')}else b.disabled=false;return}
  $('#dlg').close();remove(c,d.id)},
- async wipe(e,b){const D=[trip(),...(data.bookings||[])].flatMap(docsOf);if(D.length&&!assets){$('#ferr').textContent=NODEL.replace('Buchung','Reise');return}b.disabled=true;const id=tid,L=SUBS.flatMap(s=>(data[s]||[]).map(x=>`trips/${id}/${s}/${x.id}`));try{for(const p of L)await db.doc(p).delete();await db.doc('trips/'+id).delete();dropDocs(D);$('#dlg').close();goHome();toast('Reise gelöscht.')}catch(x){$('#ferr').textContent=why(x);b.disabled=false}},
+ async wipe(e,b){const D=[...[trip(),...(data.bookings||[])].flatMap(docsOf),...(songOf(trip())?.asset?[{asset:songOf(trip()).asset}]:[])];if(D.length&&!assets){$('#ferr').textContent=NODEL.replace('Buchung','Reise');return}b.disabled=true;const id=tid,L=SUBS.flatMap(s=>(data[s]||[]).map(x=>`trips/${id}/${s}/${x.id}`));try{for(const p of L)await db.doc(p).delete();await db.doc('trips/'+id).delete();dropDocs(D);$('#dlg').close();goHome();toast('Reise gelöscht.')}catch(x){$('#ferr').textContent=why(x);b.disabled=false}},
  'p-add':(e,b)=>{b.insertAdjacentHTML('beforebegin',prow({id:uid(),name:''}));b.previousElementSibling.querySelector('input').focus()},'p-del':(e,b)=>b.parentElement.remove(),
  async bez(e){const c=(data[e.c]||[]).find(x=>x.id===e.id);if(!c)return;const alt=c.bez||'',neu=bez(c)==='ja'?'offen':'ja',ref=col(e.c).doc(e.id);if(await run(()=>ref.update({bez:neu})))toast(neu==='ja'?`„${c.title}“ ist bezahlt.`:`„${c.title}“ ist noch zu zahlen.`,()=>ref.update({bez:alt}))},
  zuort:e=>[...document.querySelectorAll('.stadt[data-ort]')].find(x=>x.dataset.ort===e.id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),
@@ -1423,6 +1491,7 @@ const A={...RA,
  'plan-idea':e=>{const i=find('ideas',e.id);i&&openForm('plan',{title:i.title,place:i.place,note:i.note,...(days(trip()).includes(i.day)?{day:i.day}:{})},null,i.id)},
  async 'dest-idea'(e){const i=find('ideas',e.id),o=trip().dest||'',t='trips/'+tid,r=col('ideas').doc(e.id);if(await run(async()=>{await db.doc(t).update({dest:i.title});await r.update({planned:true})}))toast('Als Reiseziel übernommen.',async()=>{await db.doc(t).update({dest:o});await r.update({planned:false})})},
  async keep(e){const s=sugg.list[e.id];if(await run(()=>col('ideas').doc(uid()).set({title:s.title,kind:s.kind,place:s.place,link:s.link,note:[s.note,s.dur&&'Dauer: '+s.dur,s.cost&&'Kosten: '+s.cost].filter(Boolean).join('\n'),votes:[]}))){s.saved=true;drawSugg()}},
+ song:()=>sp?.t===tid?tonUm():spiele(tid),sonan:tonUm,sonzu:tonAus,lied:()=>{const s=songOf(trip());openForm('lied',s?{...s,id:'song'}:{})},
  stop:()=>{asking?.abort();asking=null;drawSugg()},demo:(e,b)=>demo(b)
 };
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;if(wahl&&istPic(b)){const i=b.dataset.id;wahl.has(i)?wahl.delete(i):wahl.add(i);return markiere()}A[b.dataset.a]?.(b.dataset,b)});
@@ -1433,6 +1502,7 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();const id=ev.ta
   if(id==='qpack'){const i=$('#q-text'),text=i.value.trim();if(!text)return i.focus();const x={text,cat:$('#q-cat').value,who:$('#q-who').value,done:false};i.value='';i.focus();if(!await run(()=>col('pack').doc(uid()).set(x))&&!i.value)i.value=text}});
 document.addEventListener('change',async ev=>{const i=ev.target;
   if(i.id==='addpics'){const f=[...i.files],r=rid;i.value='';if(f.length&&await run(()=>store(f,{rubric:r})))toast(f.length===1?'Foto hinzugefügt.':f.length+' Fotos hinzugefügt.')}
+  if('ton'in i.dataset){const f=i.files[0],q=i.closest('fieldset').querySelector('.picked'),n=$('#f-name');q.hidden=!f;q.textContent=f?.name||'';if(f&&!n.value.trim())n.value=songName(f.name)}
   if(i.dataset.chal){const f=[...i.files],k=i.dataset.chal==='cam';i.value='';if(f.length)await collect(f,cid,k)}
   if(i.dataset.zur){const f=[...i.files],{k,c,s,zur}=i.dataset;i.value='';if(f.length)await addTo(f,{k,c,s,cam:zur==='cam'})}
   if(i.dataset.ort){const f=[...i.files],v=i.dataset.ort;i.value='';if(f.length&&await run(()=>store(f,async x=>({day:await shotDay(x),...ortDoc(v)}))))toast(f.length===1?'Foto hinzugefügt.':f.length+' Fotos hinzugefügt.')}
